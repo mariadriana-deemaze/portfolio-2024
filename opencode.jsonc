@@ -1,0 +1,12 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"formatter": true,
+	"mcp": {
+		"servers": {
+			"linear-project": {
+				"type": "remote",
+				"url": "https://mcp.linear.app/mcp"
+			}
+		}
+	}
+}
