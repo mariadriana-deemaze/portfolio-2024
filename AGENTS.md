@@ -41,7 +41,7 @@ There is no test suite. Gate changes with `pnpm validate` (and `pnpm --dir cms v
 
 - Match surrounding code. App Biome: tabs, width 100, single quotes, semicolons, no trailing commas, kebab-case filenames.
 - `cms/` Biome: 2-space indent, optional semicolons.
-- Prefer existing UI primitives over new ones.
+- Prefer existing UI primitives over new ones. Visual rules live in `DESIGN.md`; tokens live in `src/styles/globals.css`.
 - Keep server secrets and write tokens on the server; do not expose them to the client.
 - Commits use Commitizen types from `.cz-config.cjs`, e.g. `chore 🧰 : subject (PER-120)`.
 - PRs: prefix the title with `[PER-n]`, include `Closes PER-n`, run `pnpm validate`.
