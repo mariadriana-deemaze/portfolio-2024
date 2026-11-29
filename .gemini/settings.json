@@ -1,10 +1,5 @@
 {
 	"context": {
 		"fileName": ["AGENTS.md"]
-	},
-	"mcpServers": {
-		"linear-project": {
-			"httpUrl": "https://mcp.linear.app/mcp"
-		}
 	}
 }

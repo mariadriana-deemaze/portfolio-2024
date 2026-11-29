@@ -50,13 +50,14 @@ There is no test suite. Gate changes with `pnpm validate` (and `pnpm --dir cms v
 
 `AGENTS.md` is the only instruction file. Do not add `CLAUDE.md`, `GEMINI.md`, or copies of these rules.
 
-| File | Role |
-| --- | --- |
-| `AGENTS.md` | Shared instructions (OpenCode, Codex, Cursor, Copilot, Claude Code) |
-| `.mcp.json` | Portable Linear MCP (Copilot, Claude Code, and anything that reads this format) |
-| `opencode.jsonc` | OpenCode project config (V2 MCP + Biome formatter) |
-| `.cursor/mcp.json` | Cursor Linear MCP |
-| `.gemini/settings.json` | Gemini CLI: load `AGENTS.md` + Linear MCP |
-| `.github/copilot-instructions.md` | Pointer for Copilot surfaces that do not read `AGENTS.md` |
+| File                              | Role                                                                     |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| `AGENTS.md`                       | Shared instructions (OpenCode, Codex, Cursor, Copilot, Claude Code)      |
+| `.mcp.json`                       | Portable Linear MCP (`mcpServers`) for Claude Code and Copilot           |
+| `opencode.jsonc`                  | OpenCode: Biome formatter + Linear MCP in OpenCode's `mcp.servers` shape |
+| `.gemini/settings.json`           | Gemini CLI: load `AGENTS.md`                                             |
+| `.github/copilot-instructions.md` | Pointer for Copilot surfaces that do not read `AGENTS.md`                |
 
-Model API keys stay in each tool's user config, not in this repo. Linear MCP uses OAuth; sign in in the client (`/mcps` in OpenCode). Keep the server name `linear-project` and URL `https://mcp.linear.app/mcp` in sync across the MCP files.
+There is no shared MCP config file. Clients disagree on path and schema (OpenCode wants `mcp.servers` + `type: "remote"`; Claude/Copilot want `.mcp.json` + `type: "http"`; Cursor only reads `.cursor/mcp.json`; Gemini uses `httpUrl` in `settings.json`). This repo keeps two declarations of Linear: `.mcp.json` and `opencode.jsonc`. Do not add more copies. If you use Cursor, point it at `.mcp.json` yourself or add `.cursor/mcp.json` locally.
+
+Model API keys stay in each tool's user config. Linear MCP uses OAuth; in OpenCode run `/mcps` and sign in.
