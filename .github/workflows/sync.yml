@@ -2,7 +2,7 @@ name: Generate Markdown from RSS
 
 on:
   schedule:
-    - cron: '0 0 * * 1'  # Runs every Monday at midnight UTC
+    - cron: '0 0 * * 1' # Runs every Monday at midnight UTC
   workflow_dispatch: # Allows manual execution
 
 permissions:
@@ -15,7 +15,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }} 
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -25,9 +25,9 @@ jobs:
       - name: Run RSS Feed to Markdown Action
         uses: mariadriana-deemaze/rss_medium_to_markdown@v1
         with:
-          feed_url: "https://medium.com/feed/@mariaadriana15"
-          template_file: "src/data/BLOG_TEMPLATE.md"
-          output_dir: "src/data/blog/"
+          feed_url: 'https://medium.com/feed/@mariaadriana15'
+          template_file: 'src/data/BLOG_TEMPLATE.md'
+          output_dir: 'src/data/blog/'
 
       - name: Commit and Push Changes
         run: |
