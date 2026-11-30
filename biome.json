@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
@@ -14,7 +14,9 @@
 			"!dist-ssr",
 			"!.tanstack",
 			"!src/routeTree.gen.ts",
-			"!src/routes/sitemap\\[.\\]xml.ts"
+			"!src/routes/sitemap\\[.\\]xml.ts",
+			"!src/data/BLOG_TEMPLATE.md",
+			"!src/data/blog/**/*.md"
 		]
 	},
 	"formatter": {
@@ -114,6 +116,16 @@
 	"css": {
 		"parser": {
 			"tailwindDirectives": true
+		}
+	},
+	"markdown": {
+		"formatter": {
+			"formatEmbeds": false
+		}
+	},
+	"yaml": {
+		"formatter": {
+			"quoteStyle": "single"
 		}
 	},
 	"assist": {

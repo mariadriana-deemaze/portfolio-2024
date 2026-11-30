@@ -1,4 +1,5 @@
 ---
+
 name: project-catalog
 description: Discover Maria Adriana portfolio projects and retrieve public writeups in markdown form.
 ---
