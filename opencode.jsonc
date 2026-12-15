@@ -6,6 +6,11 @@
 			"linear-project": {
 				"type": "remote",
 				"url": "https://mcp.linear.app/mcp"
+			},
+			"agent-browser": {
+				"type": "stdio",
+				"command": "agent-browser",
+				"args": ["mcp"]
 			}
 		}
 	}

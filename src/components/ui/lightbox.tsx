@@ -63,7 +63,7 @@ function Lightbox({ images, initialIndex = 0, open, onOpenChange }: LightboxProp
 			<DialogPrimitive.Portal>
 				<DialogPrimitive.Overlay
 					className={cn(
-						'fixed inset-0 z-50 bg-black/90 backdrop-blur-sm',
+						'fixed inset-0 z-[55] bg-black/90 backdrop-blur-sm',
 						'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-200',
 						'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-150'
 					)}
@@ -71,7 +71,7 @@ function Lightbox({ images, initialIndex = 0, open, onOpenChange }: LightboxProp
 				<DialogPrimitive.Content
 					aria-describedby={undefined}
 					className={cn(
-						'fixed inset-0 z-50 flex flex-col items-center justify-center p-[clamp(16px,4vw,48px)] outline-none',
+						'fixed inset-0 z-[56] flex flex-col items-center justify-center p-[clamp(16px,4vw,48px)] outline-none',
 						'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:duration-200',
 						'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:duration-150'
 					)}
