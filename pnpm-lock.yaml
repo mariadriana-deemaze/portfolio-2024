@@ -21,7 +21,7 @@ overrides:
   '@vercel/frameworks>js-yaml': 5.5.0
   xmlbuilder2>js-yaml: 4.3.2
   cosmiconfig>js-yaml: 4.3.2
-  markdown-it: 15.0.3
+  markdown-it: 15.2.2
   undici: 7.30.1
   brace-expansion@1: 1.1.21
   brace-expansion@5: 5.0.12
@@ -1768,7 +1768,7 @@ packages:
     resolution: {integrity: sha512-OS++ECXryTqYD3IQFngmYI5Eag8ZftewAmsFnZ8EqBV+YpoTNVFubb9fFgQDkxdNdDT/oh5wtEzcj1Tu1/BLSQ==}
     engines: {node: '>=22'}
     peerDependencies:
-      markdown-it: 15.0.3
+      markdown-it: 15.2.2
     peerDependenciesMeta:
       markdown-it:
         optional: true
@@ -1777,7 +1777,7 @@ packages:
     resolution: {integrity: sha512-EHZy2aSJ5MUUhARQyidDRDHFXzvuQGWWY0IeT2Fibp01XqXgs/4jqXXbog69zGBT99hnRONFVzpXY6KiHVuhdA==}
     engines: {node: '>=22'}
     peerDependencies:
-      markdown-it: 15.0.3
+      markdown-it: 15.2.2
     peerDependenciesMeta:
       markdown-it:
         optional: true
@@ -4895,6 +4895,7 @@ packages:
   doc-path@4.1.4:
     resolution: {integrity: sha512-yw5D++UCIB6a033PvQaUvSpW2QuKW0+DOId763n0Q4z3brxS7G8oQr8yBQ1nQFkognKrAVrV6I55TLeU9cfXTg==}
     engines: {node: '>=16'}
+    deprecated: 'SECURITY ADVISORY: Please upgrade to 4.3.0 or later as soon as possible.'
 
   dom-serializer@2.0.0:
     resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
@@ -5909,6 +5910,9 @@ packages:
   linkify-it@6.1.0:
     resolution: {integrity: sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw==}
 
+  linkify-it@6.1.2:
+    resolution: {integrity: sha512-cSnsAHdN6l53Dnq8OWZhivjOtShE/c39QDt891RYmA8KLN9Wt8szHE63V8Z7b2tTADnFnp5/i/Y07DHRzEUnTQ==}
+
   locate-path@3.0.0:
     resolution: {integrity: sha512-7AO748wWnIhNqAuaty2ZWHkQHRSNfPVIsPIfwEOWO22AmaoVrWavlOcMR5nzTLNYvp36X220/maaRsrec1G65A==}
     engines: {node: '>=6'}
@@ -5958,8 +5962,8 @@ packages:
     resolution: {integrity: sha512-LS9X+dc8KLxXCb8dni79fLIIUA5VyZoyjSMCwTluaXA0o27cCK0bhXkpgw+sTXVpPy/lSO57ilRixqk0vDmtRA==}
     engines: {node: '>=6'}
 
-  markdown-it@15.0.3:
-    resolution: {integrity: sha512-+Az7Ojz3iRGu8KYMvJ6xVhvrxP3eE+vEtJX75Ow88XBpcQNV/0lGX5ZynIIBftREo4DC2jsveAMDaeltmm8QvQ==}
+  markdown-it@15.2.2:
+    resolution: {integrity: sha512-pGN/uzpFJntXypDJ9SCeQaeDqppePXLyoXEjLWG1d0M5HEkMWCXyAG41SDoWZN80alIzb7HnbURo4ixRWiV32A==}
     hasBin: true
 
   math-intrinsics@1.1.0:
@@ -9273,15 +9277,15 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.3': {}
 
-  '@mdit/helper@1.2.1(markdown-it@15.0.3)':
+  '@mdit/helper@1.2.1(markdown-it@15.2.2)':
     optionalDependencies:
-      markdown-it: 15.0.3
+      markdown-it: 15.2.2
 
-  '@mdit/plugin-alert@2.2.0(markdown-it@15.0.3)':
+  '@mdit/plugin-alert@2.2.0(markdown-it@15.2.2)':
     dependencies:
-      '@mdit/helper': 1.2.1(markdown-it@15.0.3)
+      '@mdit/helper': 1.2.1(markdown-it@15.2.2)
     optionalDependencies:
-      markdown-it: 15.0.3
+      markdown-it: 15.2.2
 
   '@module-federation/dts-plugin@2.9.2(typescript@7.0.2)':
     dependencies:
@@ -9766,12 +9770,12 @@ snapshots:
 
   '@portabletext/markdown@2.9.7':
     dependencies:
-      '@mdit/plugin-alert': 2.2.0(markdown-it@15.0.3)
+      '@mdit/plugin-alert': 2.2.0(markdown-it@15.2.2)
       '@portabletext/schema': 3.1.2
       '@portabletext/toolkit': 6.1.1
       '@sanity/diff-match-patch': 3.2.1
       linkify-it: 6.1.0
-      markdown-it: 15.0.3
+      markdown-it: 15.2.2
 
   '@portabletext/patches@3.0.1':
     dependencies:
@@ -13479,6 +13483,10 @@ snapshots:
     dependencies:
       uc.micro: 3.0.0
 
+  linkify-it@6.1.2:
+    dependencies:
+      uc.micro: 3.0.0
+
   locate-path@3.0.0:
     dependencies:
       p-locate: 3.0.0
@@ -13525,11 +13533,11 @@ snapshots:
       pify: 4.0.1
       semver: 5.7.2
 
-  markdown-it@15.0.3:
+  markdown-it@15.2.2:
     dependencies:
       argparse: 3.0.4
       entities: 8.1.0
-      linkify-it: 6.1.0
+      linkify-it: 6.1.2
       mdurl: 2.1.0
       punycode.js: 2.3.1
       uc.micro: 3.0.0
