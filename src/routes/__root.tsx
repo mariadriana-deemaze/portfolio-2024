@@ -30,11 +30,18 @@ export const Route = createRootRoute({
 		]
 	}),
 	loader: async () => {
-		const commandLinks = await getCommandLinksFn();
+		try {
+			const commandLinks = await getCommandLinksFn();
 
-		return {
-			commandLinks
-		};
+			return {
+				commandLinks
+			};
+		} catch (error) {
+			console.error('Failed to load command links', error);
+			return {
+				commandLinks: []
+			};
+		}
 	},
 	shellComponent: RootDocument,
 	notFoundComponent: NotFoundRoute
