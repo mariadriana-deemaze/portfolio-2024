@@ -25,8 +25,6 @@ export const BAND_PADDING = 'px-[var(--frame-pad)] py-16 md:py-20 lg:py-24 print
 const ARM = 'pointer-events-none absolute border-[var(--color-orange-primary)]';
 
 function Crosshairs() {
-	// Out of flow so flex bands don't count the wrapper as an item. The
-	// wrapper covers the frame box, so the arms' offsets are unchanged.
 	return (
 		<span aria-hidden="true" className="pointer-events-none absolute inset-0">
 			<span className={cn(ARM, '-left-3 -top-px h-0 w-6 border-t')} />
