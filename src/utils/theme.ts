@@ -52,5 +52,16 @@ export function getThemeInitScript(): string {
         : theme;
 
   document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
+
+  /* Paint the preloader surface before the app CSS arrives so the first
+     frame is cream or ink, never the browser's white. */
+  const style = document.createElement('style');
+  style.textContent = [
+    ':root { --background: 48 100% 97%; --foreground: 0 3% 6%; }',
+    ':root.dark { --background: 0 3% 6%; --foreground: 48 100% 97%; }',
+    'body { background: hsl(var(--background)); }',
+    '#app-preloader-spine { background: #f15a24; }'
+  ].join('\\n');
+  document.head.appendChild(style);
 })();`;
 }

@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { ReactLenis } from 'lenis/react';
 import { useMemo, useState } from 'react';
 import { LuArrowUpRight } from 'react-icons/lu';
@@ -17,7 +18,8 @@ function ProjectCard({ project, i, featured }: { project: Project; i: number; fe
 
 	return (
 		<ImageCard
-			href={`/projects/${project.slug}`}
+			to="/projects/$slug"
+			params={{ slug: project.slug }}
 			image={project.coverImage?.url}
 			gradient={gradient}
 			featured={featured}
@@ -218,13 +220,13 @@ export default function ProjectsList({ projects }: { projects: Project[] }) {
 								</em>
 								?
 							</h2>
-							<a
-								href="/contact"
+							<Link
+								to="/contact"
 								className="group inline-flex items-center gap-[11px] font-mono text-[14px] text-white bg-[var(--color-orange-primary)] rounded-full px-[26px] py-[15px] no-underline whitespace-nowrap transition-[translate,box-shadow] duration-[400ms] [transition-timing-function:var(--ease-out)] hover:-translate-y-[3px] hover:shadow-[0_20px_36px_-12px_color-mix(in_srgb,var(--color-orange-primary)_60%,transparent)] motion-reduce:transition-none"
 							>
 								{t('pages.projects.cta.button')}
 								<LuArrowUpRight className="w-[16px] h-[16px] transition-[translate] duration-[450ms] [transition-timing-function:var(--ease-out)] group-hover:translate-x-[4px] group-hover:-translate-y-[4px] motion-reduce:transition-none" />
-							</a>
+							</Link>
 						</section>
 					</ScrollFadeReveal>
 				</FrameBand>

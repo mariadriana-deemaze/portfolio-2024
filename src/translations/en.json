@@ -12,6 +12,9 @@
 			"label": "Now Playing",
 			"idle": "not playing"
 		},
+		"preloader": {
+			"caption": "Maria Adriana"
+		},
 		"command-menu": {
 			"fab": {
 				"label": "Open command menu",

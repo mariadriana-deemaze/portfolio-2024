@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LuArrowUpRight } from 'react-icons/lu';
@@ -108,12 +109,12 @@ export const SectionProjects = ({ projects }: { projects: Project[] }) => {
 				num="04"
 				title={t('pages.home.selected-work.heading')}
 				count={
-					<a
-						href="/projects"
+					<Link
+						to="/projects"
 						className="no-underline hover:text-[var(--color-orange-primary)] transition-colors"
 					>
 						{t('pages.home.selected-work.view-all')}
-					</a>
+					</Link>
 				}
 			/>
 
@@ -124,13 +125,14 @@ export const SectionProjects = ({ projects }: { projects: Project[] }) => {
 			) : (
 				<div className="flex flex-col" onMouseLeave={hidePreview}>
 					{projects.map((project, i) => (
-						<a
+						<Link
 							key={project.slug}
 							ref={(el) => {
 								rowRefs.current[i] = el;
 							}}
 							data-idx={i}
-							href={`/projects/${project.slug}`}
+							to="/projects/$slug"
+							params={{ slug: project.slug }}
 							className="group relative grid grid-cols-[auto_1fr_auto_auto] sm:grid-cols-[30px_1fr_auto_auto] items-center gap-[14px] sm:gap-[26px] py-[18px] sm:py-[30px] border-b border-border last:border-b-0 text-inherit no-underline"
 							onMouseEnter={(e) => showPreview(i, e)}
 						>
@@ -153,7 +155,7 @@ export const SectionProjects = ({ projects }: { projects: Project[] }) => {
 							</div>
 
 							<LuArrowUpRight className="w-[18px] h-[18px] text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 group-hover:-translate-y-1 transition-[translate,color] duration-300 shrink-0" />
-						</a>
+						</Link>
 					))}
 				</div>
 			)}

@@ -542,42 +542,339 @@
 }
 
 @layer components {
-	#app-loader {
+	#app-preloader {
 		position: fixed;
 		inset: 0;
 		z-index: 9999;
-		background: hsl(48, 100%, 97%);
-		transition: opacity 0.5s ease;
+		overflow: hidden;
 	}
 
-	html.dark #app-loader {
-		background: hsl(0, 3%, 6%);
+	#app-preloader-blinds {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
 	}
 
-	#app-loader-bar {
+	#app-preloader-blinds span {
+		position: absolute;
+		left: 0;
+		right: 0;
+		--preloader-bow: 32px;
+		height: calc(50% + var(--preloader-bow));
+		background: hsl(var(--background));
+		transition:
+			translate 0.5s cubic-bezier(0.6, 0, 0.7, 0.2),
+			height 0.32s cubic-bezier(0.7, 0, 1, 1) 0.18s,
+			border-radius 0.32s cubic-bezier(0.7, 0, 1, 1) 0.18s,
+			--preloader-bow 0.32s cubic-bezier(0.7, 0, 1, 1) 0.18s;
+	}
+
+	#app-preloader-blinds .top {
+		top: 0;
+		border-radius: 0 0 50% 50% / 0 0 var(--preloader-bow) var(--preloader-bow);
+	}
+
+	#app-preloader-blinds .bottom {
+		bottom: 0;
+		border-radius: 50% 50% 0 0 / var(--preloader-bow) var(--preloader-bow) 0 0;
+	}
+
+	#app-preloader.is-leaving #app-preloader-blinds span {
+		--preloader-bow: 10vh;
+	}
+
+	#app-preloader.is-leaving #app-preloader-blinds .top {
+		translate: 0 -115%;
+	}
+
+	#app-preloader.is-leaving #app-preloader-blinds .bottom {
+		translate: 0 115%;
+	}
+
+	#app-preloader-sheet {
 		position: absolute;
 		top: 0;
-		left: -40%;
-		width: 40%;
-		height: 2px;
-		background: linear-gradient(90deg, transparent, #f15a24, #f18b3e, transparent);
-		animation: al-scan 1.2s ease-in-out infinite;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		z-index: 1;
+		width: min(var(--frame-max), calc(100% - 2 * var(--frame-gutter)));
+		margin-inline: auto;
+		border-inline: 1px solid hsl(var(--border));
+		display: grid;
+		place-items: center;
+		transition: opacity 0.18s var(--ease-out);
 	}
 
-	@keyframes al-scan {
+	#app-preloader.is-leaving #app-preloader-sheet {
+		opacity: 0;
+	}
+
+	#app-preloader-cross {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	#app-preloader-cross span {
+		position: absolute;
+		width: 24px;
+		height: 24px;
+	}
+
+	#app-preloader-cross span::before,
+	#app-preloader-cross span::after {
+		content: "";
+		position: absolute;
+		background: var(--color-orange-primary);
+	}
+
+	#app-preloader-cross span::before {
+		height: 1px;
+		width: 24px;
+	}
+
+	#app-preloader-cross span::after {
+		width: 1px;
+		height: 24px;
+	}
+
+	#app-preloader-cross .tl {
+		top: 0;
+		left: 0;
+	}
+
+	#app-preloader-cross .tr {
+		top: 0;
+		right: 0;
+	}
+
+	#app-preloader-cross .bl {
+		bottom: 0;
+		left: 0;
+	}
+
+	#app-preloader-cross .br {
+		bottom: 0;
+		right: 0;
+	}
+
+	#app-preloader-cross .tl::before,
+	#app-preloader-cross .tr::before {
+		top: 0;
+	}
+
+	#app-preloader-cross .bl::before,
+	#app-preloader-cross .br::before {
+		bottom: 0;
+	}
+
+	#app-preloader-cross .tl::after,
+	#app-preloader-cross .bl::after {
+		left: 0;
+	}
+
+	#app-preloader-cross .tr::after,
+	#app-preloader-cross .br::after {
+		right: 0;
+	}
+
+	#app-preloader-cross .tl::before,
+	#app-preloader-cross .bl::before {
+		left: 0;
+	}
+
+	#app-preloader-cross .tr::before,
+	#app-preloader-cross .br::before {
+		right: 0;
+	}
+
+	#app-preloader-cross .tl::after,
+	#app-preloader-cross .tr::after {
+		top: 0;
+	}
+
+	#app-preloader-cross .bl::after,
+	#app-preloader-cross .br::after {
+		bottom: 0;
+	}
+
+	#app-preloader-brand {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 100%;
+		height: 100%;
+		padding-inline: var(--frame-pad);
+	}
+
+	/* The spine runs full height and would stab through the counter.
+	   A soft band fades it into the surface around the %. */
+	#app-preloader-brand::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		bottom: 0;
+		width: min(36rem, 100%);
+		height: 11rem;
+		translate: -50% 0;
+		background: linear-gradient(to bottom, transparent, hsl(var(--background)));
+		pointer-events: none;
+		z-index: 3;
+	}
+
+	#app-preloader-identity {
+		--preloader-mark: 3rem;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		column-gap: calc(var(--preloader-mark) * 8 / 18);
+		width: min(36rem, 100%);
+	}
+
+	#app-preloader-mark-mask {
+		justify-self: end;
+	}
+
+	#app-preloader-copy-mask {
+		justify-self: start;
+	}
+
+	#app-preloader-spine {
+		flex: none;
+		z-index: 2;
+		width: 1px;
+		height: 100vh;
+		background: var(--color-orange-primary);
+	}
+
+	#app-preloader-mark-mask {
+		overflow: hidden;
+		clip-path: inset(0 0 0 100%);
+		transition: clip-path 0.55s var(--ease-out);
+	}
+
+	#app-preloader-mark-mask svg {
+		translate: 100% 0;
+		transition: translate 0.55s var(--ease-out);
+	}
+
+	#app-preloader-copy-mask {
+		overflow: hidden;
+		clip-path: inset(0 100% 0 0);
+		transition: clip-path 0.55s var(--ease-out);
+	}
+
+	#app-preloader-copy-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		translate: -100% 0;
+		transition: translate 0.55s var(--ease-out);
+	}
+
+	#app-preloader-identity.is-open #app-preloader-mark-mask {
+		clip-path: inset(0);
+	}
+
+	#app-preloader-identity.is-open #app-preloader-mark-mask svg {
+		translate: 0;
+	}
+
+	#app-preloader-identity.is-open #app-preloader-copy-mask {
+		clip-path: inset(0);
+	}
+
+	#app-preloader-identity.is-open #app-preloader-copy-inner {
+		translate: 0;
+	}
+
+	#app-preloader-caption {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		color: hsl(var(--foreground));
+		white-space: nowrap;
+	}
+
+	#app-preloader-role {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.625rem;
+		font-weight: 400;
+		letter-spacing: 0.15em;
+		line-height: 1;
+		color: var(--color-fg-secondary);
+		white-space: nowrap;
+	}
+
+	#app-preloader-counter {
+		position: absolute;
+		left: 50%;
+		bottom: max(1.5rem, 4vh);
+		display: flex;
+		align-items: center;
+		translate: -50% 0;
+		z-index: 4;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.04em;
+		line-height: 1;
+		color: var(--color-orange-primary);
+	}
+
+	#app-preloader-counter .digit {
+		position: relative;
+		display: inline-block;
+		width: 0.62em;
+		height: 1em;
+		overflow: hidden;
+	}
+
+	#app-preloader-counter .digit[data-place="h"]:not(.is-on) {
+		display: none;
+	}
+
+	#app-preloader-counter .digit span {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+	}
+
+	#app-preloader-counter .digit [data-outgoing] {
+		animation: preloader-digit-out 0.2s var(--ease-out) forwards;
+	}
+
+	#app-preloader-counter .digit [data-incoming] {
+		animation: preloader-digit-in 0.2s var(--ease-out) forwards;
+	}
+
+	@keyframes preloader-digit-out {
 		to {
-			left: 100%;
+			translate: 0 110%;
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		#app-loader-bar {
-			animation: none;
-			left: 0;
-			width: 100%;
-			background: #f15a24;
-			opacity: 0.3;
+	@keyframes preloader-digit-in {
+		from {
+			translate: 0 -110%;
 		}
+		to {
+			translate: 0 0;
+		}
+	}
+
+	#app-preloader-counter .unit {
+		position: relative;
+		top: -0.05em;
+		margin-left: 0.08em;
 	}
 
 	.progress {
@@ -608,6 +905,12 @@
 			transform: none;
 		}
 	}
+}
+
+@property --preloader-bow {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 32px;
 }
 
 @property --reveal {

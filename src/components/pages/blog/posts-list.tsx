@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { format } from 'date-fns';
 import { ReactLenis } from 'lenis/react';
 import { useMemo } from 'react';
@@ -8,12 +9,11 @@ import { ImageCard } from '@/components/ui/image-card';
 import { ScrollFadeReveal } from '@/components/ui/section-reveal';
 import { StaggerText } from '@/components/ui/stagger-text';
 import type { BlogPost } from '@/data/blog';
-import { toBlogSlug } from '@/utils/routes';
 import { cn } from '@/utils/utils';
 
 function FeaturedPostCard({ post }: { post: BlogPost }) {
 	return (
-		<ImageCard href={toBlogSlug(post.slug)} image={post.cover} featured eagerImage>
+		<ImageCard to="/blog/$slug" params={{ slug: post.slug }} image={post.cover} featured eagerImage>
 			{post.category && (
 				<span
 					className={cn(
@@ -121,9 +121,10 @@ export default function PostsList({ posts }: { posts: BlogPost[] }) {
 
 										<div className="flex flex-col divide-y divide-border">
 											{remainingPosts.map((post, i) => (
-												<a
+												<Link
 													key={post.slug}
-													href={toBlogSlug(post.slug)}
+													to="/blog/$slug"
+													params={{ slug: post.slug }}
 													className={cn(
 														'group relative grid grid-cols-[1fr_auto] items-center gap-[26px] px-[14px] py-[30px] text-inherit no-underline',
 														'transition-[opacity] duration-[300ms] [transition-timing-function:var(--ease-out)]',
@@ -160,7 +161,7 @@ export default function PostsList({ posts }: { posts: BlogPost[] }) {
 													</div>
 
 													<LuArrowUpRight className="w-[18px] h-[18px] text-muted-foreground group-hover:text-foreground transition-[translate,color] duration-300 motion-reduce:transition-none absolute right-[14px]" />
-												</a>
+												</Link>
 											))}
 										</div>
 									</div>
