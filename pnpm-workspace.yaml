@@ -29,7 +29,7 @@ overrides:
   'cosmiconfig>js-yaml': '4.3.3'
   'markdown-it': '15.2.2'
   'undici': '7.30.5'
-  'brace-expansion@1': '1.1.22'
+  'brace-expansion@1': '5.1.6'
   'brace-expansion@5': '5.0.12'
   'smol-toml': '1.9.1'
   'source-map-js': '1.2.2'
