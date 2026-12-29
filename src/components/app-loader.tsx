@@ -4,15 +4,19 @@ import { LogoMark } from '@/components/logo-ma';
 import { useLocale } from '@/contexts/locale-context';
 
 /* Preloader timing, in milliseconds. The counter steps 0 → 100 in tens;
-   MIN_VISIBLE_MS is the floor the overlay stays up; ASSET_CAP_MS is the
-   slow-asset safety valve. BLINDS_MS covers the split panels finishing. */
+   the spine shrinks over the same window; at 95% the Identity lockup
+   unmasks, then sits before the exit. MIN_VISIBLE_MS is the floor;
+   ASSET_CAP_MS is the slow-asset valve; BLINDS_MS covers the split. */
 const MIN_VISIBLE_MS = 1200;
 const ASSET_CAP_MS = 4000;
 const STEP_MS = 280;
 const DIGIT_MS = 260;
-const COUNT_HOLD_MS = 220;
+const UNMASK_MS = 550;
+const SIT_MS = 1400;
 const BLINDS_MS = 520;
-const LETTER_STAGGER_MS = 48;
+const REVEAL_AT = 0.95;
+/* FigCraft Identity: mark 18px, divider 11×1. Scale with the rendered mark. */
+const SPINE_END_RATIO = 11 / 18;
 
 /* Without JS the dismiss effect never runs, so a noscript fallback hides
    the overlay and leaves the SSR-rendered content underneath usable. */
@@ -59,18 +63,17 @@ export function PreloaderShell() {
 					<span className="br" />
 				</span>
 				<div id="app-preloader-brand">
-					<LogoMark className="h-[clamp(64px,11vw,132px)] w-auto text-foreground [&_path]:[stroke-width:0.32]" />
-					<div id="app-preloader-caption-clip">
-						<p id="app-preloader-caption">
-							{[...t('components.preloader.caption')].map((ch, i) => (
-								<span
-									key={`${ch}-${i}`}
-									style={{ animationDelay: `${70 + i * LETTER_STAGGER_MS}ms` }}
-								>
-									{ch === ' ' ? '\u00a0' : ch}
-								</span>
-							))}
-						</p>
+					<div id="app-preloader-identity">
+						<div id="app-preloader-mark-mask">
+							<LogoMark className="h-12 w-auto text-foreground [&_path]:[stroke-width:0.32]" />
+						</div>
+						<span id="app-preloader-spine" />
+						<div id="app-preloader-copy-mask">
+							<div id="app-preloader-copy-inner">
+								<p id="app-preloader-caption">{t('components.preloader.caption')}</p>
+								<p id="app-preloader-role">SOFTWARE DEVELOPER</p>
+							</div>
+						</div>
 					</div>
 					<span id="app-preloader-counter">
 						<span className="digit" data-place="h">
@@ -86,7 +89,6 @@ export function PreloaderShell() {
 					</span>
 				</div>
 			</div>
-			<span id="app-preloader-rule" />
 		</div>
 	);
 }
@@ -103,15 +105,23 @@ export function PreloaderDismiss() {
 		let assetsLoaded = document.readyState === 'complete';
 		let capped = false;
 		let shown = -1;
+		let revealed = false;
 		let frame = 0;
 		let capTimer = 0;
 		let fadeTimer = 0;
+		const identity = document.getElementById('app-preloader-identity');
+		const spine = document.getElementById('app-preloader-spine');
+		const mark = identity?.querySelector('svg');
+		const markH = mark?.getBoundingClientRect().height ?? 48;
+		const spineEndPx = markH * SPINE_END_RATIO;
+		const spineEndW = markH / 18;
+		const spineStartW = 1;
 		const hundreds = overlay.querySelector<HTMLElement>('.digit[data-place="h"]');
 		const tens = overlay.querySelector<HTMLElement>('.digit[data-place="t"]');
 		const ones = overlay.querySelector<HTMLElement>('.digit[data-place="o"]');
-		const rule = document.getElementById('app-preloader-rule');
+		const countDuration = 10 * STEP_MS;
 
-		const paint = (n: number) => {
+		const paintCount = (n: number) => {
 			const value = Math.min(100, Math.max(0, Math.round(n / 10) * 10));
 			const digits = String(value).padStart(3, '0');
 			if (hundreds) {
@@ -120,7 +130,19 @@ export function PreloaderDismiss() {
 			}
 			if (tens) setDigit(tens, digits[1] ?? '0');
 			if (ones) setDigit(ones, digits[2] ?? '0');
-			if (rule) rule.style.transform = `scaleX(${value / 100})`;
+		};
+
+		const paintSpine = (raw: number) => {
+			if (!spine) return;
+			const t = Math.min(1, raw / REVEAL_AT);
+			const eased = 1 - (1 - t) ** 2;
+			const maxH = window.innerHeight;
+			spine.style.height = `${maxH + (spineEndPx - maxH) * eased}px`;
+			spine.style.width = `${spineStartW + (spineEndW - spineStartW) * t ** 3}px`;
+			if (!revealed && raw >= REVEAL_AT) {
+				revealed = true;
+				identity?.classList.add('is-open');
+			}
 		};
 
 		const onLoaded = () => {
@@ -133,14 +155,18 @@ export function PreloaderDismiss() {
 				overlay.remove();
 				return;
 			}
-			paint(100);
+			paintCount(100);
+			paintSpine(1);
 			overlay.classList.add('is-leaving');
 			fadeTimer = window.setTimeout(() => overlay.remove(), BLINDS_MS);
 		};
 
 		if (reducedMotion) {
-			/* No counter animation, no blinds: dismiss as soon as assets are
-			   ready — the minimum visible time collapses to zero. */
+			identity?.classList.add('is-open');
+			if (spine) {
+				spine.style.height = `${spineEndPx}px`;
+				spine.style.width = `${spineEndW}px`;
+			}
 			const waitReady = () => {
 				if (assetsLoaded || capped) {
 					dismiss();
@@ -152,16 +178,18 @@ export function PreloaderDismiss() {
 		} else {
 			const tick = (now: number) => {
 				const elapsed = now - startedAt;
+				const raw = Math.min(1, elapsed / countDuration);
+				paintSpine(raw);
 				const stepped = Math.min(100, Math.floor(elapsed / STEP_MS) * 10);
 				if (stepped !== shown) {
 					shown = stepped;
-					paint(stepped);
+					paintCount(stepped);
 				}
 				if (
 					(assetsLoaded || capped) &&
 					elapsed >= MIN_VISIBLE_MS &&
 					shown >= 100 &&
-					elapsed >= 10 * STEP_MS + COUNT_HOLD_MS
+					elapsed >= countDuration * REVEAL_AT + UNMASK_MS + SIT_MS
 				) {
 					dismiss();
 					return;
