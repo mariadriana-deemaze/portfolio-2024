@@ -92,21 +92,19 @@ export const SectionHero = () => {
 					<HeroBeam />
 				</div>
 
-				{/* Scrim: the mark sits where the rays converge, so the panel is
-				    darkened behind it to keep the silhouette readable. */}
 				<div
 					aria-hidden="true"
 					className="absolute inset-0"
 					style={{
 						background:
-							'radial-gradient(ellipse 38% 44% at 50% 46%, color-mix(in srgb, hsl(var(--background)) 72%, transparent) 0%, color-mix(in srgb, hsl(var(--background)) 34%, transparent) 50%, transparent 78%)'
+							'radial-gradient(ellipse 70% 62% at 50% 48%, color-mix(in srgb, hsl(var(--background)) 28%, transparent) 0%, color-mix(in srgb, hsl(var(--background)) 10%, transparent) 55%, transparent 82%)'
 					}}
 				/>
 
 				<div className="absolute inset-0 grid place-items-center">
 					<div ref={markRef} className="will-change-transform">
 						<LogoMark
-							className="h-[clamp(64px,11vw,132px)] text-foreground [&_path]:[fill-opacity:0.07] [&_path]:[stroke-width:0.32] [filter:drop-shadow(0_0_2px_color-mix(in_srgb,hsl(var(--background))_90%,transparent))_drop-shadow(0_0_9px_color-mix(in_srgb,hsl(var(--background))_75%,transparent))_drop-shadow(0_0_34px_color-mix(in_srgb,var(--color-orange-primary)_45%,transparent))]"
+							className="h-[clamp(64px,11vw,132px)] text-foreground [&_path]:[fill-opacity:0.07] [&_path]:[stroke-width:0.32] [filter:drop-shadow(0_0_2px_color-mix(in_srgb,hsl(var(--background))_90%,transparent))_drop-shadow(0_0_9px_color-mix(in_srgb,hsl(var(--background))_75%,transparent))]"
 							aria-label={data.name}
 						/>
 					</div>
