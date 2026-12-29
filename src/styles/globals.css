@@ -546,29 +546,278 @@
 		position: fixed;
 		inset: 0;
 		z-index: 9999;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		overflow: hidden;
+	}
+
+	#app-preloader-blinds {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+	}
+
+	#app-preloader-blinds span {
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 50%;
 		background: hsl(var(--background));
-		transition: opacity 0.45s var(--ease-out);
+		transition: translate 0.5s cubic-bezier(0.6, 0, 0.7, 0.2);
 	}
 
-	/* The meta block arrives after hydration; a quiet rise keeps its
-	   appearance from reading as a pop. The global reduced-motion rule
-	   zeroes this animation like every other. */
-	#app-preloader-meta {
-		animation: preloader-meta-in 0.32s var(--ease-out) both;
+	#app-preloader-blinds .top {
+		top: 0;
 	}
 
-	@keyframes preloader-meta-in {
+	#app-preloader-blinds .bottom {
+		bottom: 0;
+	}
+
+	#app-preloader.is-leaving #app-preloader-blinds .top {
+		translate: 0 -100%;
+	}
+
+	#app-preloader.is-leaving #app-preloader-blinds .bottom {
+		translate: 0 100%;
+	}
+
+	#app-preloader-sheet {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		z-index: 1;
+		width: min(var(--frame-max), calc(100% - 2 * var(--frame-gutter)));
+		margin-inline: auto;
+		border-inline: 1px solid hsl(var(--border));
+		display: grid;
+		place-items: center;
+		transition: opacity 0.18s var(--ease-out);
+	}
+
+	#app-preloader.is-leaving #app-preloader-sheet {
+		opacity: 0;
+	}
+
+	#app-preloader-cross {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	#app-preloader-cross span {
+		position: absolute;
+		width: 24px;
+		height: 24px;
+	}
+
+	#app-preloader-cross span::before,
+	#app-preloader-cross span::after {
+		content: "";
+		position: absolute;
+		background: var(--color-orange-primary);
+	}
+
+	#app-preloader-cross span::before {
+		height: 1px;
+		width: 24px;
+	}
+
+	#app-preloader-cross span::after {
+		width: 1px;
+		height: 24px;
+	}
+
+	#app-preloader-cross .tl {
+		top: 0;
+		left: 0;
+	}
+
+	#app-preloader-cross .tr {
+		top: 0;
+		right: 0;
+	}
+
+	#app-preloader-cross .bl {
+		bottom: 0;
+		left: 0;
+	}
+
+	#app-preloader-cross .br {
+		bottom: 0;
+		right: 0;
+	}
+
+	#app-preloader-cross .tl::before,
+	#app-preloader-cross .tr::before {
+		top: 0;
+	}
+
+	#app-preloader-cross .bl::before,
+	#app-preloader-cross .br::before {
+		bottom: 0;
+	}
+
+	#app-preloader-cross .tl::after,
+	#app-preloader-cross .bl::after {
+		left: 0;
+	}
+
+	#app-preloader-cross .tr::after,
+	#app-preloader-cross .br::after {
+		right: 0;
+	}
+
+	#app-preloader-cross .tl::before,
+	#app-preloader-cross .bl::before {
+		left: 0;
+	}
+
+	#app-preloader-cross .tr::before,
+	#app-preloader-cross .br::before {
+		right: 0;
+	}
+
+	#app-preloader-cross .tl::after,
+	#app-preloader-cross .tr::after {
+		top: 0;
+	}
+
+	#app-preloader-cross .bl::after,
+	#app-preloader-cross .br::after {
+		bottom: 0;
+	}
+
+	#app-preloader-brand {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: min(100%, 36rem);
+		padding-inline: var(--frame-pad);
+	}
+
+	#app-preloader-brand svg {
+		animation: preloader-mark-in 0.4s var(--ease-out) both;
+	}
+
+	@keyframes preloader-mark-in {
 		from {
 			opacity: 0;
-			translate: 0 6px;
+			translate: 0 8px;
 		}
 		to {
 			opacity: 1;
 			translate: 0 0;
 		}
+	}
+
+	#app-preloader-caption-clip {
+		overflow: hidden;
+		margin-top: 1.75rem;
+	}
+
+	#app-preloader-caption {
+		display: flex;
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 6.5vw, 4.5rem);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.035em;
+		color: hsl(var(--foreground));
+	}
+
+	#app-preloader-caption span {
+		display: inline-block;
+		animation: preloader-letter-in 0.4s var(--ease-out) both;
+	}
+
+	@keyframes preloader-letter-in {
+		from {
+			opacity: 0;
+			translate: 0 110%;
+		}
+		to {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+
+	#app-preloader-counter {
+		display: flex;
+		align-items: baseline;
+		margin-top: 1rem;
+		font-family: var(--font-mono);
+		font-size: 1.5rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.04em;
+		line-height: 1;
+		color: var(--color-orange-primary);
+	}
+
+	#app-preloader-counter .digit {
+		position: relative;
+		display: inline-block;
+		width: 0.62em;
+		height: 1em;
+		overflow: hidden;
+	}
+
+	#app-preloader-counter .digit[data-place="h"]:not(.is-on) {
+		display: none;
+	}
+
+	#app-preloader-counter .digit span {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+	}
+
+	#app-preloader-counter .digit [data-outgoing] {
+		animation: preloader-digit-out 0.2s var(--ease-out) forwards;
+	}
+
+	#app-preloader-counter .digit [data-incoming] {
+		animation: preloader-digit-in 0.2s var(--ease-out) forwards;
+	}
+
+	@keyframes preloader-digit-out {
+		to {
+			translate: 0 110%;
+		}
+	}
+
+	@keyframes preloader-digit-in {
+		from {
+			translate: 0 -110%;
+		}
+		to {
+			translate: 0 0;
+		}
+	}
+
+	#app-preloader-counter .unit {
+		margin-left: 0.08em;
+	}
+
+	#app-preloader-rule {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 2;
+		height: 2px;
+		background: var(--color-orange-primary);
+		transform: scaleX(0);
+		transform-origin: left center;
+		transition: opacity 0.18s var(--ease-out);
+	}
+
+	#app-preloader.is-leaving #app-preloader-rule {
+		opacity: 0;
 	}
 
 	.progress {
