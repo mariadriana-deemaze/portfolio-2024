@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { useLenis } from 'lenis/react';
 import { useEffect, useRef, useState } from 'react';
 import { LuArrowUpRight } from 'react-icons/lu';
@@ -170,13 +171,13 @@ export const SectionContact = () => {
 							</span>
 						</a>
 
-						<a
-							href="/contact"
+						<Link
+							to="/contact"
 							className="group inline-flex items-center gap-[10px] font-mono text-[13px] no-underline text-[#4a2010] border border-[#4a2010]/40 rounded-full px-[18px] py-[10px] transition-[background,color,border-color] duration-300 hover:bg-[#2e1305] hover:text-[var(--color-orange-light)] hover:border-[#2e1305]"
 						>
 							<span>{t('pages.home.contact.form-button')}</span>
 							<LuArrowUpRight className="w-[13px] h-[13px] transition-[translate] duration-300 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
-						</a>
+						</Link>
 					</div>
 				</div>
 			</div>
