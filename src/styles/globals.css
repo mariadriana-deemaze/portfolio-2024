@@ -709,6 +709,21 @@
 		padding-inline: var(--frame-pad);
 	}
 
+	/* The spine runs full height and would stab through the counter.
+	   A soft band fades it into the surface around the %. */
+	#app-preloader-brand::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		bottom: 0;
+		width: min(36rem, 100%);
+		height: 11rem;
+		translate: -50% 0;
+		background: linear-gradient(to bottom, transparent, hsl(var(--background)));
+		pointer-events: none;
+		z-index: 3;
+	}
+
 	#app-preloader-identity {
 		--preloader-mark: 3rem;
 		display: grid;
@@ -804,6 +819,7 @@
 		display: flex;
 		align-items: center;
 		translate: -50% 0;
+		z-index: 4;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 500;
