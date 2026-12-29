@@ -58,12 +58,16 @@ function Lightbox({ images, initialIndex = 0, open, onOpenChange }: LightboxProp
 	const current = images[index];
 	if (!current) return null;
 
+	/* Sits above every in-app layer — the next-project takeover's dim, panel and
+	   bridge (z 56–58) and the curtain (z 60) included — so a lightbox opened
+	   mid-takeover is never covered. Only toasts and the load preloader are
+	   higher, deliberately. */
 	return (
 		<DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
 			<DialogPrimitive.Portal>
 				<DialogPrimitive.Overlay
 					className={cn(
-						'fixed inset-0 z-[55] bg-black/90 backdrop-blur-sm',
+						'fixed inset-0 z-[61] bg-black/90 backdrop-blur-sm',
 						'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-200',
 						'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-150'
 					)}
@@ -71,7 +75,7 @@ function Lightbox({ images, initialIndex = 0, open, onOpenChange }: LightboxProp
 				<DialogPrimitive.Content
 					aria-describedby={undefined}
 					className={cn(
-						'fixed inset-0 z-[56] flex flex-col items-center justify-center p-[clamp(16px,4vw,48px)] outline-none',
+						'fixed inset-0 z-[62] flex flex-col items-center justify-center p-[clamp(16px,4vw,48px)] outline-none',
 						'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:duration-200',
 						'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:duration-150'
 					)}
