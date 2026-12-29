@@ -6,10 +6,6 @@ import type {
 	SpotifyCurrentlyPlayingResponse
 } from '@/server/routes/api/types/spotify';
 
-function notPlaying(): Response {
-	return ok({ isPlaying: false });
-}
-
 function mapNowPlayingData(song: SpotifyCurrentlyPlayingResponse): NowPlayingData {
 	return {
 		isPlaying: true,
@@ -30,7 +26,7 @@ export async function handleCurrentlyPlayingGet(): Promise<Response> {
 	const accessToken = await getSpotifyAccessToken();
 
 	if (!accessToken) {
-		return notPlaying();
+		return ok({ isPlaying: false });
 	}
 
 	try {
@@ -39,13 +35,13 @@ export async function handleCurrentlyPlayingGet(): Promise<Response> {
 		});
 
 		if (response.status === 204 || response.status >= 400) {
-			return notPlaying();
+			return ok({ isPlaying: false });
 		}
 
 		const song = (await response.json()) as SpotifyCurrentlyPlayingResponse;
 
 		if (!song.item || !song.is_playing) {
-			return notPlaying();
+			return ok({ isPlaying: false });
 		}
 
 		return ok(mapNowPlayingData(song));
