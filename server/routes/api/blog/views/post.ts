@@ -1,4 +1,5 @@
 import { getPostViews } from '@/data/blog';
+import { badRequest, notFound, ok, unprocessable } from '@/server/routes/api/responses';
 import { mutateInSanity } from '@/server/sanity';
 
 const COOKIE_NAME = 'blog_viewed';
@@ -29,12 +30,12 @@ export async function handleViewsPost(request: Request): Promise<Response> {
 		const slug = segments[slugIndex];
 
 		if (!slug || !/^[\w-]+$/.test(slug)) {
-			return Response.json({ error: 'Invalid slug' }, { status: 400 });
+			return badRequest('Invalid slug');
 		}
 
 		const post = await getPostViews(slug);
 		if (!post) {
-			return Response.json({ error: 'Post not found' }, { status: 404 });
+			return notFound('Post not found');
 		}
 
 		const viewed = getViewedSlugs(request);
@@ -67,20 +68,17 @@ export async function handleViewsPost(request: Request): Promise<Response> {
 				viewed.add(slug);
 			} catch (error) {
 				console.error(`Failed to increment views for "${slug}":`, error);
-				return Response.json({ views: currentViews, counted: false }, { status: 200 });
+				return ok({ views: currentViews, counted: false });
 			}
 		}
 
-		const response = Response.json(
-			{ views: currentViews, counted: !alreadyCounted },
-			{ status: 200 }
-		);
+		const response = ok({ views: currentViews, counted: !alreadyCounted });
 		if (!alreadyCounted) {
 			setViewedCookie(response, viewed);
 		}
 		return response;
 	} catch (error) {
 		console.error('Views endpoint error:', error);
-		return Response.json({ error: 'Unprocessable entity' }, { status: 422 });
+		return unprocessable();
 	}
 }

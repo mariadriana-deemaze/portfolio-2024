@@ -10,7 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useLocale } from '@/contexts/locale-context';
-import { CONTACT_FIELD_MAX, type ContactResponse } from '@/server/routes/api/types/contact';
+import type { ApiResponse } from '@/server/routes/api/responses';
+import { CONTACT_FIELD_MAX } from '@/server/routes/api/types/contact';
 import type { TranslationKey } from '@/translations/types';
 
 function createContactSchema(t: (key: TranslationKey) => string) {
@@ -64,7 +65,7 @@ export const ContactForm = () => {
 				body: JSON.stringify(data)
 			});
 
-			const response: ContactResponse = await request.json();
+			const response: ApiResponse = await request.json();
 
 			if (!request.ok) {
 				toast.error(response.message || t('pages.contact.form.toast.error'));

@@ -11,7 +11,3 @@ export type ContactInfo = {
 	subject: string;
 	message: string;
 };
-
-export type ContactResponse = {
-	message: string;
-};
