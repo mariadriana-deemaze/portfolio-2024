@@ -1,5 +1,7 @@
+import { ok } from '@/server/routes/api/responses';
+
 export function handleHealthGet(): Response {
-	return Response.json({
+	return ok({
 		status: 'ok',
 		time: new Date().toISOString()
 	});

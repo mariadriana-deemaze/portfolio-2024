@@ -1,11 +1,8 @@
 import nodemailer from 'nodemailer';
 import { z } from 'zod';
 import { getEnv } from '@/lib/env';
-import {
-	CONTACT_FIELD_MAX,
-	type ContactInfo,
-	type ContactResponse
-} from '@/server/routes/api/types/contact';
+import { badRequest, internalError, ok, tooManyRequests } from '@/server/routes/api/responses';
+import { CONTACT_FIELD_MAX, type ContactInfo } from '@/server/routes/api/types/contact';
 import { normalizeString } from '@/utils/string';
 
 import {
@@ -93,45 +90,29 @@ async function parseJsonBody(request: Request): Promise<unknown> {
 	}
 }
 
-function badRequest(): Response {
-	return Response.json({ message: 'Missing required fields.' } satisfies ContactResponse, {
-		status: 400
-	});
-}
-
 export async function handleSendPost(request: Request): Promise<Response> {
 	const body = await parseJsonBody(request);
 
 	if (!hasValidHoneypot(body)) {
-		return badRequest();
+		return badRequest('Missing required fields.');
 	}
 
 	const contactInfo = getValidatedContactInfo(body);
 	const turnstileToken = getTurnstileToken(body);
 
 	if (!contactInfo || !turnstileToken) {
-		return badRequest();
+		return badRequest('Missing required fields.');
 	}
 
 	const clientIp = getClientIp(request);
 	const emailKey = getEmailRateLimitKey(contactInfo.email);
 
 	if (isIpRateLimited(clientIp) || isEmailRateLimited(emailKey)) {
-		return Response.json(
-			{
-				message: 'Please wait a few minutes before sending again.'
-			} satisfies ContactResponse,
-			{ status: 429 }
-		);
+		return tooManyRequests('Please wait a few minutes before sending again.');
 	}
 
 	if (!(await verifyTurnstileToken(turnstileToken, clientIp))) {
-		return Response.json(
-			{
-				message: 'Anti-spam check failed. Please try again.'
-			} satisfies ContactResponse,
-			{ status: 400 }
-		);
+		return badRequest('Anti-spam check failed. Please try again.');
 	}
 
 	recordEmailSend(emailKey);
@@ -150,18 +131,11 @@ export async function handleSendPost(request: Request): Promise<Response> {
 			})
 		});
 
-		return Response.json({ message: 'Message sent successfully.' } satisfies ContactResponse, {
-			status: 200
-		});
+		return ok(undefined, 'Message sent successfully.');
 	} catch (error) {
 		clearEmailSend(emailKey);
 		console.error('Error sending email:', error);
 
-		return Response.json(
-			{
-				message: 'Error sending email.'
-			} satisfies ContactResponse,
-			{ status: 500 }
-		);
+		return internalError('Error sending email.');
 	}
 }

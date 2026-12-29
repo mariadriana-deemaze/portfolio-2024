@@ -10,6 +10,7 @@ import { BAND_PADDING, FrameBand, FrameRule } from '@/components/ui/frame';
 import { NotFoundPage } from '@/components/ui/not-found-page';
 import { BASE_URL } from '@/data/main';
 import { createSeoHead } from '@/lib/head';
+import type { ApiResponse } from '@/server/routes/api/responses';
 import { getPostFn } from '@/server-fns/content';
 import { ROUTES, toBlogSlug } from '@/utils/routes';
 
@@ -50,8 +51,8 @@ function useTrackView(slug: string, initialViews: number) {
 
 	const { mutate } = useMutation({
 		mutationFn: () => fetch(`/api/blog/${slug}/views`, { method: 'POST' }).then((r) => r.json()),
-		onSuccess: (data: { views?: number }) => {
-			if (data.views != null) setViews(data.views);
+		onSuccess: (response: ApiResponse<{ views: number; counted: boolean }>) => {
+			if (response.data?.views != null) setViews(response.data.views);
 		}
 	});
 

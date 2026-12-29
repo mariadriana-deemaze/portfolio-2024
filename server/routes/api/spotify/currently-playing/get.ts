@@ -1,3 +1,4 @@
+import { notFound, ok } from '@/server/routes/api/responses';
 import { getSpotifyAccessToken } from '@/server/routes/api/spotify/token-manager';
 import type {
 	NowPlayingData,
@@ -5,8 +6,8 @@ import type {
 	SpotifyCurrentlyPlayingResponse
 } from '@/server/routes/api/types/spotify';
 
-function createNotPlayingResponse(status = 200): Response {
-	return Response.json({ data: { isPlaying: false } }, { status });
+function notPlaying(): Response {
+	return ok({ isPlaying: false });
 }
 
 function mapNowPlayingData(song: SpotifyCurrentlyPlayingResponse): NowPlayingData {
@@ -29,7 +30,7 @@ export async function handleCurrentlyPlayingGet(): Promise<Response> {
 	const accessToken = await getSpotifyAccessToken();
 
 	if (!accessToken) {
-		return createNotPlayingResponse();
+		return notPlaying();
 	}
 
 	try {
@@ -38,24 +39,18 @@ export async function handleCurrentlyPlayingGet(): Promise<Response> {
 		});
 
 		if (response.status === 204 || response.status >= 400) {
-			return createNotPlayingResponse();
+			return notPlaying();
 		}
 
 		const song = (await response.json()) as SpotifyCurrentlyPlayingResponse;
 
 		if (!song.item || !song.is_playing) {
-			return createNotPlayingResponse();
+			return notPlaying();
 		}
 
-		return Response.json(
-			{
-				now: Date.now(),
-				data: mapNowPlayingData(song)
-			},
-			{ status: 200 }
-		);
+		return ok(mapNowPlayingData(song));
 	} catch (error) {
 		console.error('Spotify now playing error:', error);
-		return createNotPlayingResponse(404);
+		return notFound('Playback state unavailable.', { isPlaying: false });
 	}
 }
