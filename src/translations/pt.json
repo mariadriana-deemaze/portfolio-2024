@@ -176,6 +176,11 @@
 			"title": "Página não encontrada",
 			"description": "O que quer que estivesse à procura, simplesmente não está aqui.",
 			"back-home": "Voltar ao início"
+		},
+		"error": {
+			"title": "Algo correu mal",
+			"description": "Ocorreu um erro inesperado do nosso lado. Tente novamente, ou volte ao início.",
+			"back-home": "Voltar ao início"
 		}
 	},
 	"data": {

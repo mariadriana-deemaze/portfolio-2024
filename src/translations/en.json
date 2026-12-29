@@ -176,6 +176,11 @@
 			"title": "Page not found",
 			"description": "Whatever you were looking for, is simply not here.",
 			"back-home": "Back to home"
+		},
+		"error": {
+			"title": "Something went wrong",
+			"description": "An unexpected error occurred on our end. Try again, or head back home.",
+			"back-home": "Back to home"
 		}
 	},
 	"data": {

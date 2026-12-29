@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRouter } from '@tanstack/react-router';
 
+import { ErrorRoute } from '@/components/error-route';
 import { PageLoader } from '@/components/page-loader';
 import { routeTree } from '@/routeTree.gen';
 
@@ -14,6 +15,7 @@ function createAppRouter() {
 		defaultPendingComponent: PageLoader,
 		defaultPendingMs: 150,
 		defaultPendingMinMs: 250,
+		defaultErrorComponent: ErrorRoute,
 		notFoundMode: 'root',
 		scrollRestoration: true,
 		Wrap: ({ children }) => (
