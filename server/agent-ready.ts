@@ -381,7 +381,12 @@ export function createOpenApiDocument(): OpenApiDocument {
 				get: {
 					summary: 'Health check',
 					responses: {
-						'200': envelopeResponse('Service health summary.')
+						'200': envelopeResponse('Service health summary.', {
+							type: 'object',
+							properties: {
+								time: { type: 'string' }
+							}
+						})
 					}
 				}
 			},
