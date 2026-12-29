@@ -26,7 +26,7 @@ const ARM = 'pointer-events-none absolute border-[var(--color-orange-primary)]';
 
 function Crosshairs() {
 	return (
-		<span aria-hidden="true">
+		<span aria-hidden="true" className="pointer-events-none absolute inset-0">
 			<span className={cn(ARM, '-left-3 -top-px h-0 w-6 border-t')} />
 			<span className={cn(ARM, '-left-px -top-3 h-6 w-0 border-l')} />
 			<span className={cn(ARM, '-right-3 -top-px h-0 w-6 border-t')} />
