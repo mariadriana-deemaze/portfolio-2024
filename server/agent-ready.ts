@@ -2,6 +2,7 @@ import { portableTextToMarkdown } from '@/components/portable-text/to-markdown';
 import { getPost, getPosts } from '@/data/blog';
 import { BASE_URL, data } from '@/data/main';
 import { getProject, getProjects } from '@/data/projects';
+import { API_ENVELOPE_SCHEMA } from '@/server/routes/api/responses';
 
 const MARKDOWN_PATHS = new Set(['/', '/blog', '/projects', '/contact']);
 
@@ -103,6 +104,22 @@ function createApiCatalogEntry(anchorPath: string): ApiCatalogEntry {
 				type: 'application/json'
 			}
 		]
+	};
+}
+
+function envelopeResponse(
+	description: string,
+	dataSchema?: Record<string, unknown>
+): Record<string, unknown> {
+	const schema = dataSchema
+		? { allOf: [API_ENVELOPE_SCHEMA, { properties: { data: dataSchema } }] }
+		: API_ENVELOPE_SCHEMA;
+
+	return {
+		description,
+		content: {
+			'application/json': { schema }
+		}
 	};
 }
 
@@ -356,7 +373,7 @@ export function createOpenApiDocument(): OpenApiDocument {
 			title: `${data.name} API`,
 			version: '1.0.0',
 			description:
-				'Public machine-readable API documentation for the portfolio contact form, Spotify now-playing, and blog post views endpoints.'
+				'Public machine-readable API documentation for the portfolio health, Spotify now-playing, and blog post views endpoints.'
 		},
 		servers: [{ url: BASE_URL }],
 		paths: {
@@ -364,9 +381,7 @@ export function createOpenApiDocument(): OpenApiDocument {
 				get: {
 					summary: 'Health check',
 					responses: {
-						'200': {
-							description: 'Service health summary.'
-						}
+						'200': envelopeResponse('Service health summary.')
 					}
 				}
 			},
@@ -374,12 +389,8 @@ export function createOpenApiDocument(): OpenApiDocument {
 				get: {
 					summary: 'Read the current Spotify playback state',
 					responses: {
-						'200': {
-							description: 'Playback state payload.'
-						},
-						'404': {
-							description: 'Playback state unavailable.'
-						}
+						'200': envelopeResponse('Playback state payload.'),
+						'404': envelopeResponse('Playback state unavailable.')
 					}
 				}
 			},
@@ -395,30 +406,19 @@ export function createOpenApiDocument(): OpenApiDocument {
 						}
 					],
 					responses: {
-						'200': {
-							description:
-								'View count payload. Sets an HttpOnly, SameSite=Lax cookie (`blog_viewed`) that expires after 24 hours to deduplicate repeat views.',
-							content: {
-								'application/json': {
-									schema: {
-										type: 'object',
-										properties: {
-											views: { type: 'integer' },
-											counted: { type: 'boolean' }
-										}
-									}
+						'200': envelopeResponse(
+							'View count payload. Sets an HttpOnly, SameSite=Lax cookie (`blog_viewed`) that expires after 24 hours to deduplicate repeat views.',
+							{
+								type: 'object',
+								properties: {
+									views: { type: 'integer' },
+									counted: { type: 'boolean' }
 								}
 							}
-						},
-						'400': {
-							description: 'Invalid slug.'
-						},
-						'404': {
-							description: 'Post not found.'
-						},
-						'422': {
-							description: 'Server processing error.'
-						}
+						),
+						'400': envelopeResponse('Invalid slug.'),
+						'404': envelopeResponse('Post not found.'),
+						'422': envelopeResponse('Server processing error.')
 					}
 				}
 			}
@@ -441,6 +441,8 @@ export function createApiDocsMarkdown(): string {
 		'',
 		'## Endpoints',
 		'',
+		'Every response uses the same envelope: `success`, `message`, `statusCode`, and an optional `data` payload.',
+		'',
 		'### `GET /api/health`',
 		'Returns a small health payload for automated checks.',
 		'',
@@ -454,12 +456,17 @@ export function createApiDocsMarkdown(): string {
 		'',
 		'```json',
 		'{',
-		'  "views": 42,',
-		'  "counted": true',
+		'  "success": true,',
+		'  "message": "Request succeeded",',
+		'  "statusCode": 200,',
+		'  "data": {',
+		'    "views": 42,',
+		'    "counted": true',
+		'  }',
 		'}',
 		'```',
 		'',
-		'- `counted` is `false` when the view was deduplicated or the increment failed.',
+		'- Inside `data`, `counted` is `false` when the view was deduplicated or the increment failed.',
 		'- Sets an `HttpOnly`, `SameSite=Lax` cookie (`blog_viewed`) with a 24-hour TTL to deduplicate repeat views.',
 		'',
 		'## Discovery',
