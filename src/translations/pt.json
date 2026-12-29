@@ -12,6 +12,9 @@
 			"label": "A Ouvir",
 			"idle": "sem reprodução"
 		},
+		"preloader": {
+			"caption": "Maria Adriana"
+		},
 		"command-menu": {
 			"fab": {
 				"label": "Abrir menu de comandos",

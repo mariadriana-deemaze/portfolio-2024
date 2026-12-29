@@ -1,7 +1,7 @@
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 
-import { AppLoaderDismiss, AppLoaderShell } from '@/components/app-loader';
+import { PreloaderDismiss, PreloaderShell } from '@/components/app-loader';
 import Layout from '@/components/layout';
 import { TakeoverCurtain } from '@/components/takeover/curtain';
 import { NotFoundPage } from '@/components/ui/not-found-page';
@@ -58,8 +58,8 @@ function RootDocument({ children }: { children: ReactNode }) {
 				<HeadContent />
 			</head>
 			<body>
-				<AppLoaderShell />
 				<LocaleProvider>
+					<PreloaderShell />
 					<TakeoverProvider>
 						<Layout commandLinks={commandLinks}>{children}</Layout>
 						<TakeoverCurtain />
@@ -67,7 +67,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 				</LocaleProvider>
 				<WebMcpRegistration />
 				<Toaster />
-				<AppLoaderDismiss />
+				<PreloaderDismiss />
 				<Scripts />
 			</body>
 		</html>
