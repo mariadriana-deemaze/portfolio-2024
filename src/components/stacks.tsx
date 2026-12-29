@@ -1,6 +1,7 @@
 import { DiAppcelerator } from 'react-icons/di';
 import { FaAmazon } from 'react-icons/fa';
 import {
+	SiAdonisjs,
 	SiBootstrap,
 	SiChakraui,
 	SiExpo,
@@ -26,6 +27,7 @@ import {
 	SiRemix,
 	SiRuby,
 	SiRubyonrails,
+	SiSanity,
 	SiSass,
 	SiStorybook,
 	SiStyledcomponents,
@@ -98,6 +100,7 @@ export const STACKS = {
 		icon: <SiFirebase size={iconSize} className="text-yellow-500" />
 	},
 	NodeJS: { label: 'NodeJS', icon: <SiNodedotjs size={iconSize} className="text-green-600" /> },
+	AdonisJS: { label: 'AdonisJS', icon: <SiAdonisjs size={iconSize} /> },
 	Go: { label: 'Go', icon: <SiGo size={iconSize} className="text-blue-600" /> },
 	Redux: { label: 'Redux', icon: <SiRedux size={iconSize} className="text-purple-500" /> },
 	Webpack: { label: 'Webpack', icon: <SiWebpack size={iconSize} className="text-blue-500" /> },
@@ -111,7 +114,8 @@ export const STACKS = {
 		icon: <SiStorybook size={iconSize} className="text-amber-500" />
 	},
 	SASS: { label: 'Sass', icon: <SiSass size={iconSize} className="text-pink-300" /> },
-	Figma: { label: 'Figma', icon: <SiFigma size={iconSize} className="text-black" /> },
+	Figma: { label: 'Figma', icon: <SiFigma size={iconSize} className="text-foreground" /> },
+	Sanity: { label: 'Sanity', icon: <SiSanity size={iconSize} /> },
 	Express: { label: 'Express', icon: <SiExpress size={iconSize} /> },
 	NestJS: { label: 'NestJS', icon: <SiNestjs size={iconSize} className="text-red-600" /> },
 	Jquery: { label: 'JQuery', icon: <SiJquery size={iconSize} className="text-blue-600" /> },
