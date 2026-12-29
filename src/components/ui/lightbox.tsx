@@ -58,10 +58,6 @@ function Lightbox({ images, initialIndex = 0, open, onOpenChange }: LightboxProp
 	const current = images[index];
 	if (!current) return null;
 
-	/* Sits above every in-app layer — the next-project takeover's dim, panel and
-	   bridge (z 56–58) and the curtain (z 60) included — so a lightbox opened
-	   mid-takeover is never covered. Only toasts and the load preloader are
-	   higher, deliberately. */
 	return (
 		<DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
 			<DialogPrimitive.Portal>
