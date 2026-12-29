@@ -372,9 +372,10 @@
 		--color-orange-light: #f18b3e;
 		--color-orange-muted: #f3c6a7;
 		--color-orange-dark-border: #4d2512;
-		/* Hero beam. The rays draw in a WebGL2 shader that shades them in ink
-		   on light stock; only the haze pool stays in CSS. */
+		/* Hero beam. The shader draws the fan; light stock multiplies it onto
+		   the paper, dark stock emits it. The haze pool stays in CSS. */
 		--beam-haze: color-mix(in srgb, var(--color-orange-primary) 28%, transparent);
+		--beam-blend: multiply;
 		/* Navigation */
 		--nav-border: hsl(var(--border));
 		/* Layout — ruled frame. The frame is a 84rem box centred in the viewport;
@@ -468,8 +469,9 @@
 		--color-fg-secondary: hsl(43 3% 52%);
 		/* Brand */
 		--brand-foreground: 0 3% 6%;
-		/* Hero beam: the haze pool warms slightly on dark stock. */
+		/* Hero beam: light emitted on dark stock. */
 		--beam-haze: color-mix(in srgb, var(--color-orange-light) 32%, transparent);
+		--beam-blend: normal;
 		/* Navigation */
 		--nav-border: hsl(var(--border));
 	}

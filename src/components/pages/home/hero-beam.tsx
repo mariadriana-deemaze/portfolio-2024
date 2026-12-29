@@ -9,9 +9,8 @@ import { cn } from '@/utils/utils';
 
   One pass draws the whole fan: a cone of shimmering rays around an aim
   axis, a glow pooled at the source, and haze drifting through the beam.
-  On dark stock the rays emit light; on light stock the shader switches
-  to its ink path and shades the paper — the same light-on-dark /
-  ink-on-light reading the CSS fan encoded with blend modes.
+  The ray color is brand orange; light stock multiplies the canvas onto
+  the paper and dark stock emits it, the same blend the CSS fan used.
 
   The panel is decorative: it never takes pointer events. Cursor motion
   is tracked on the window so the fan can lean toward the pointer and a
@@ -25,21 +24,22 @@ import { cn } from '@/utils/utils';
 const GRAIN =
 	"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E\")";
 
-/* Tuned for the hero: a calm fan in brand orange, slow enough to read as
-   light rather than as signage. */
+/* React Bits LightRays defaults, origin excepted (bottom-center, to match
+   the hero's fan). Distortion stays 0 so the columns don't wave.
+   Atmosphere stays 0. Hue follows the old --beam-ray stops. */
 const SETTINGS = {
-	speed: 0.6,
+	speed: 1,
 	spread: 0.5,
-	length: 3,
+	length: 1.28,
 	density: 1,
-	sharpness: 0.45,
-	glow: 0.45,
-	haze: 0.22,
-	atmosphere: 0.2,
-	fade: 1,
+	sharpness: 0.35,
+	glow: 0,
+	haze: 0.25,
+	atmosphere: 0,
+	fade: 1.5,
 	saturation: 1,
 	influence: 0.1,
-	distortion: 0.3,
+	distortion: 0,
 	maxRatio: 2
 };
 
@@ -47,8 +47,10 @@ const SETTINGS = {
    fan the shader replaced. */
 const ORIGIN = { anchor: [0.5, 1.2], dir: [0, -1] };
 
-/* #F15A24, used when --color-orange-primary cannot be read. */
+/* Same stops as the CSS fan on main: primary, orange-light, orange-muted. */
 const BRAND_FALLBACK = [0.945, 0.353, 0.141];
+const BRAND_MID_FALLBACK = [0.945, 0.545, 0.243];
+const BRAND_FAR_FALLBACK = [0.953, 0.776, 0.655];
 
 const PIXEL_BUDGET = 2.4e6;
 const MAX_PULSES = 4;
@@ -68,6 +70,8 @@ uniform vec2 uSource;
 uniform vec2 uAim;
 uniform float uReach;
 uniform vec3 uColor;
+uniform vec3 uColorMid;
+uniform vec3 uColorFar;
 uniform float uSpread;
 uniform float uLength;
 uniform float uFade;
@@ -118,7 +122,7 @@ void main() {
   float glowLight = uGlow * source * smoothstep(-0.2, 0.6, cosAngle);
   float spread = pow(max(angle, 0.0), 1.0 / uSpread);
   float lengthFalloff = clamp(1.0 - distance / (uReach * uLength), 0.0, 1.0);
-  float fadeFalloff = clamp(1.0 - distance / (uReach * uFade), 0.5, 1.0);
+  float fadeFalloff = clamp(1.0 - distance / (uReach * uFade), 0.15, 1.0);
   float envelope = spread * lengthFalloff * fadeFalloff;
   float reveal = uIntensity * uIntro.y * (1.0 - smoothstep(uIntro.x - 0.35, uIntro.x, depth));
   if ((envelope * 1.6 + glowLight) * reveal < 0.0015) {
@@ -164,27 +168,17 @@ void main() {
   }
   float light = (rayLight * (1.0 + boost) + glowLight) * reveal;
 
-  float near = clamp(1.2 - distance / (uResolution.y / uScale), 0.0, 1.0);
-  vec3 tint = mix(vec3(0.9), vec3(0.1, 0.3, 0.5) + near * vec3(0.8, 0.6, 0.5), uAtmosphere);
-  float gray = dot(tint, vec3(0.299, 0.587, 0.114));
-  vec3 hue = max(mix(vec3(gray), tint, uSaturation), 0.0) * uColor;
+  /* Palette along the ray matches --beam-ray on main: primary at the
+     source, orange-light through the middle, orange-muted at the tips.
+     Dark stock mixes 14% white into the core (color-mix 86% / #fff). */
+  vec3 core = mix(mix(uColor, vec3(1.0), 0.14), uColor, uLight);
+  vec3 hue = mix(core, uColorMid, smoothstep(0.12, 0.46, depth));
+  hue = mix(hue, uColorFar, smoothstep(0.55, 0.95, depth));
 
   float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
-  if (uLight > 0.5) {
-    vec3 color = hue * light;
-    float energy = max(color.r, max(color.g, color.b));
-    vec3 tone = clamp(1.0 - (1.0 - hue / max(max(hue.r, max(hue.g, hue.b)), 1e-4)) * 1.8, 0.0, 1.0);
-    float warm = clamp((min(tone.r, tone.g) - tone.b) * 2.0, 0.0, 1.0);
-    vec3 ink = tone * (mix(0.66, 0.94, warm) - 0.1 * smoothstep(0.4, 1.2, energy));
-    float density = clamp(0.82 * (1.0 - exp(-1.5 * energy * energy)) * uOpacity + grain, 0.0, 1.0);
-    fragColor = vec4(ink * density, density);
-    return;
-  }
   float level = light < 0.75 ? light : 0.75 + 0.25 * (1.0 - exp(-(light - 0.75) / 0.25));
-  float top = max(hue.r, max(hue.g, hue.b));
-  hue = mix(hue, vec3(top), smoothstep(0.8, 1.0, level) * 0.45);
-  vec3 shown = clamp(hue * level, 0.0, 1.0) * level;
-  fragColor = vec4(clamp(shown + grain, 0.0, level) * uOpacity, level * uOpacity);
+  float alpha = level * uOpacity;
+  fragColor = vec4(clamp(hue * alpha + grain, 0.0, 1.0), alpha);
 }`;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -276,7 +270,12 @@ export function HeroBeam({ className }: { className?: string }) {
 		if (!gl || !shader) return;
 
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const theme = { light: true, color: [...BRAND_FALLBACK] };
+		const theme = {
+			light: true,
+			color: [...BRAND_FALLBACK],
+			mid: [...BRAND_MID_FALLBACK],
+			far: [...BRAND_FAR_FALLBACK]
+		};
 		const vao = gl.createVertexArray();
 		const size = { width: 1, height: 1, ratio: 1 };
 		const pointer = { x: 0.5, y: 0.5, inside: false, seen: false };
@@ -292,14 +291,16 @@ export function HeroBeam({ className }: { className?: string }) {
 		let pageVisible = document.visibilityState !== 'hidden';
 		let lost = false;
 
-		/* The theme is a class on <html>; the shader needs to know whether it
-		   is drawing ink on paper or light on ink, and it takes the ray color
-		   from the brand token. */
 		const readTheme = () => {
 			const root = document.documentElement;
+			const css = getComputedStyle(root);
 			theme.light = !root.classList.contains('dark');
-			const orange = parseColor(getComputedStyle(root).getPropertyValue('--color-orange-primary'));
-			if (orange) theme.color = orange;
+			const primary = parseColor(css.getPropertyValue('--color-orange-primary'));
+			const mid = parseColor(css.getPropertyValue('--color-orange-light'));
+			const far = parseColor(css.getPropertyValue('--color-orange-muted'));
+			if (primary) theme.color = primary;
+			if (mid) theme.mid = mid;
+			if (far) theme.far = far;
 		};
 		readTheme();
 
@@ -401,19 +402,26 @@ export function HeroBeam({ className }: { className?: string }) {
 			gl.uniform1f(u.uTime, time);
 			gl.uniform2f(u.uSource, sourceX, sourceY);
 			gl.uniform2f(u.uAim, dirX, dirY);
-			gl.uniform1f(u.uReach, Math.max(width, height));
+			/* Vertical reach: the hero is wide and short, so max(width,height)
+			   made length: 3 cover three panel-widths — the columns never
+			   tapered before the top edge. */
+			gl.uniform1f(u.uReach, height);
 			gl.uniform3f(u.uColor, theme.color[0], theme.color[1], theme.color[2]);
+			gl.uniform3f(u.uColorMid, theme.mid[0], theme.mid[1], theme.mid[2]);
+			gl.uniform3f(u.uColorFar, theme.far[0], theme.far[1], theme.far[2]);
 			gl.uniform1f(u.uSpread, SETTINGS.spread);
 			gl.uniform1f(u.uLength, SETTINGS.length);
 			gl.uniform1f(u.uFade, SETTINGS.fade);
 			gl.uniform1f(u.uSaturation, SETTINGS.saturation);
 			gl.uniform1f(u.uDistortion, SETTINGS.distortion);
-			gl.uniform1f(u.uDensity, SETTINGS.density);
+			/* Light stock multiplies onto paper, so the same energy reads
+			   thinner than on dark. Match the old --beam-density 1.25 bump. */
+			gl.uniform1f(u.uDensity, SETTINGS.density * (theme.light ? 1.25 : 1));
 			gl.uniform1f(u.uSharpness, SETTINGS.sharpness);
 			gl.uniform1f(u.uGlow, SETTINGS.glow);
 			gl.uniform1f(u.uHaze, SETTINGS.haze);
 			gl.uniform1f(u.uAtmosphere, SETTINGS.atmosphere);
-			gl.uniform1f(u.uIntensity, 1);
+			gl.uniform1f(u.uIntensity, theme.light ? 1.4 : 1);
 			gl.uniform4f(u.uShadow, shade.x * width, shade.y * height, shade.presence, 16);
 			gl.uniform4fv(u.uPulses, pulseData);
 			gl.uniform2f(u.uIntro, eased * 2.6, smoother(opening / 0.5));
@@ -559,22 +567,18 @@ export function HeroBeam({ className }: { className?: string }) {
 				className
 			)}
 		>
-			<canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
-
-			{/* Haze pooling where the rays converge, and a vignette so the fan
-			    fades out before it reaches the frame rules. */}
-			<div
-				className="absolute inset-0"
-				style={{
-					background:
-						'radial-gradient(ellipse 46% 30% at 50% 112%, var(--beam-haze) 0%, transparent 72%)'
-				}}
+			<canvas
+				ref={canvasRef}
+				className="absolute inset-0 block h-full w-full [mix-blend-mode:var(--beam-blend)]"
 			/>
+
+			{/* Side and top fade only. No radial haze — it read as a halo
+			    where the columns meet. */}
 			<div
 				className="absolute inset-0"
 				style={{
 					background:
-						'radial-gradient(ellipse 120% 105% at 50% 102%, transparent 58%, hsl(var(--background)) 100%)'
+						'linear-gradient(to right, hsl(var(--background)) 0%, transparent 7%, transparent 93%, hsl(var(--background)) 100%), linear-gradient(to top, transparent 0%, transparent 48%, hsl(var(--background) / 0.45) 70%, hsl(var(--background) / 0.88) 88%, hsl(var(--background)) 100%)'
 				}}
 			/>
 
