@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router';
+import { Link, type LinkProps } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { LuArrowUpRight } from 'react-icons/lu';
 
@@ -10,11 +10,8 @@ const DEFAULT_HEIGHT = '300px';
 const SCRIM_MASK = 'linear-gradient(180deg, transparent 16%, rgba(0,0,0,0.75) 46%, #000 62%)';
 
 type ImageCardProps = {
-	/** Internal route path (e.g. "/projects/$slug"); renders a router Link. */
-	to?: string;
-	/** Route params for `to`. */
-	params?: Record<string, string>;
-	/** External URL; renders a plain anchor. Ignored when `to` is set. */
+	to?: LinkProps['to'];
+	params?: LinkProps['params'];
 	href?: string;
 	image?: string | null;
 	gradient?: string;
@@ -139,11 +136,9 @@ export function ImageCard({
 		</div>
 	);
 
-	/* Link types `to`/`params` against the route tree (literal unions); the
-	   card only receives the path string, so the assertion bridges the two. */
 	if (to) {
 		return (
-			<Link to={to as never} params={params as never} className={className} style={style}>
+			<Link to={to} params={params} className={className} style={style}>
 				{content}
 			</Link>
 		);
