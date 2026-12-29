@@ -1,5 +1,3 @@
-import type { ApiResponse } from '@/server/routes/api/responses';
-
 export const CONTACT_FIELD_MAX = {
 	name: 100,
 	email: 254,
@@ -13,5 +11,3 @@ export type ContactInfo = {
 	subject: string;
 	message: string;
 };
-
-export type ContactResponse = ApiResponse;
