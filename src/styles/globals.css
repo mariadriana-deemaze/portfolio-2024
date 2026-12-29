@@ -802,7 +802,7 @@
 		left: 50%;
 		bottom: max(1.5rem, 4vh);
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 		translate: -50% 0;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
@@ -856,6 +856,8 @@
 	}
 
 	#app-preloader-counter .unit {
+		position: relative;
+		top: -0.05em;
 		margin-left: 0.08em;
 	}
 
