@@ -2,31 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 
 import { cn } from '@/utils/utils';
 
-/*
-  Volumetric light rays rising from an origin below the panel, in brand
-  orange, drawn by a WebGL2 fragment shader modeled on React Bits'
-  LightRays (David Haz, MIT + Commons Clause).
-
-  One pass draws the whole fan: a cone of shimmering rays around an aim
-  axis, a glow pooled at the source, and haze drifting through the beam.
-  The ray color is brand orange; light stock multiplies the canvas onto
-  the paper and dark stock emits it, the same blend the CSS fan used.
-
-  The panel is decorative: it never takes pointer events. Cursor motion
-  is tracked on the window so the fan can lean toward the pointer and a
-  click inside the panel can send a pulse through the rays.
-
-  Under prefers-reduced-motion the shader paints one static frame and
-  the loop stays parked, matching the global rule that flattens CSS
-  animation.
-*/
+/* React Bits' LightRays, David Haz — MIT + Commons Clause. */
 
 const GRAIN =
 	"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E\")";
 
-/* React Bits LightRays defaults, origin excepted (bottom-center, to match
-   the hero's fan). Distortion stays 0 so the columns don't wave.
-   Atmosphere stays 0. Hue follows the old --beam-ray stops. */
+/* Distortion 0 keeps the columns straight. */
 const SETTINGS = {
 	speed: 1,
 	spread: 0.5,
@@ -43,11 +24,8 @@ const SETTINGS = {
 	maxRatio: 2
 };
 
-/* The source sits a fifth below the panel and the rays travel up, like the
-   fan the shader replaced. */
 const ORIGIN = { anchor: [0.5, 1.2], dir: [0, -1] };
 
-/* Same stops as the CSS fan on main: primary, orange-light, orange-muted. */
 const BRAND_FALLBACK = [0.945, 0.353, 0.141];
 const BRAND_MID_FALLBACK = [0.945, 0.545, 0.243];
 const BRAND_FAR_FALLBACK = [0.953, 0.776, 0.655];
@@ -168,9 +146,6 @@ void main() {
   }
   float light = (rayLight * (1.0 + boost) + glowLight) * reveal;
 
-  /* Palette along the ray matches --beam-ray on main: primary at the
-     source, orange-light through the middle, orange-muted at the tips.
-     Dark stock mixes 14% white into the core (color-mix 86% / #fff). */
   vec3 core = mix(mix(uColor, vec3(1.0), 0.14), uColor, uLight);
   vec3 hue = mix(core, uColorMid, smoothstep(0.12, 0.46, depth));
   hue = mix(hue, uColorFar, smoothstep(0.55, 0.95, depth));
@@ -265,8 +240,6 @@ export function HeroBeam({ className }: { className?: string }) {
 			powerPreference: 'high-performance'
 		});
 		const shader = gl ? link(gl) : null;
-		/* No WebGL2 or no shader: the panel keeps its background, haze and
-		   grain, and the rays simply do not draw. */
 		if (!gl || !shader) return;
 
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -342,7 +315,6 @@ export function HeroBeam({ className }: { className?: string }) {
 			if (lost) return;
 			const dt = clamp((now - last) / 1000 || 0, 0, 0.05);
 			last = Math.max(last, now);
-			/* Reduced motion freezes the clock: one static frame per wake. */
 			if (!reduced) time += dt * SETTINGS.speed;
 			if (opening < 1) opening = Math.min(1, opening + dt / 1.8);
 
@@ -402,9 +374,6 @@ export function HeroBeam({ className }: { className?: string }) {
 			gl.uniform1f(u.uTime, time);
 			gl.uniform2f(u.uSource, sourceX, sourceY);
 			gl.uniform2f(u.uAim, dirX, dirY);
-			/* Vertical reach: the hero is wide and short, so max(width,height)
-			   made length: 3 cover three panel-widths — the columns never
-			   tapered before the top edge. */
 			gl.uniform1f(u.uReach, height);
 			gl.uniform3f(u.uColor, theme.color[0], theme.color[1], theme.color[2]);
 			gl.uniform3f(u.uColorMid, theme.mid[0], theme.mid[1], theme.mid[2]);
@@ -414,8 +383,6 @@ export function HeroBeam({ className }: { className?: string }) {
 			gl.uniform1f(u.uFade, SETTINGS.fade);
 			gl.uniform1f(u.uSaturation, SETTINGS.saturation);
 			gl.uniform1f(u.uDistortion, SETTINGS.distortion);
-			/* Light stock multiplies onto paper, so the same energy reads
-			   thinner than on dark. Match the old --beam-density 1.25 bump. */
 			gl.uniform1f(u.uDensity, SETTINGS.density * (theme.light ? 1.25 : 1));
 			gl.uniform1f(u.uSharpness, SETTINGS.sharpness);
 			gl.uniform1f(u.uGlow, SETTINGS.glow);
@@ -459,8 +426,6 @@ export function HeroBeam({ className }: { className?: string }) {
 			};
 		};
 
-		/* The scrim and the mark sit above the fan, so pointer events never
-		   reach it. Track the window and test the panel's bounds instead. */
 		const onPointerMove = (event: PointerEvent) => {
 			const spot = locate(event);
 			if (!pointer.inside && spot.inside) {
@@ -572,8 +537,6 @@ export function HeroBeam({ className }: { className?: string }) {
 				className="absolute inset-0 block h-full w-full [mix-blend-mode:var(--beam-blend)]"
 			/>
 
-			{/* Side and top fade only. No radial haze — it read as a halo
-			    where the columns meet. */}
 			<div
 				className="absolute inset-0"
 				style={{

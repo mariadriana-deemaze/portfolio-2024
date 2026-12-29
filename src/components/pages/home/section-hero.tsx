@@ -92,8 +92,6 @@ export const SectionHero = () => {
 					<HeroBeam />
 				</div>
 
-				{/* Soft veil so the mark stays readable. Kept wide and thin —
-				    a tight ellipse cut a halo out of the filled fan. */}
 				<div
 					aria-hidden="true"
 					className="absolute inset-0"

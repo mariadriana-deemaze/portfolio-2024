@@ -372,8 +372,6 @@
 		--color-orange-light: #f18b3e;
 		--color-orange-muted: #f3c6a7;
 		--color-orange-dark-border: #4d2512;
-		/* Hero beam. The shader draws the fan; light stock multiplies it onto
-		   the paper, dark stock emits it. The haze pool stays in CSS. */
 		--beam-haze: color-mix(in srgb, var(--color-orange-primary) 28%, transparent);
 		--beam-blend: multiply;
 		/* Navigation */
@@ -469,7 +467,6 @@
 		--color-fg-secondary: hsl(43 3% 52%);
 		/* Brand */
 		--brand-foreground: 0 3% 6%;
-		/* Hero beam: light emitted on dark stock. */
 		--beam-haze: color-mix(in srgb, var(--color-orange-light) 32%, transparent);
 		--beam-blend: normal;
 		/* Navigation */
