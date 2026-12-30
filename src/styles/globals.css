@@ -678,15 +678,24 @@
 		z-index: 3;
 	}
 
-	/* Content-sized, so the brand grid centers the whole lockup as one unit
-	   and the spine rides off center by half the mark/copy width difference.
-	   The mark clamps down on narrow viewports so the nowrap copy fits. */
+	/* Until the reveal starts the identity keeps the old spine-centred grid:
+	   the 1fr side columns pin the spine to viewport center, as before. At
+	   is-open it re-flows to a content-sized box the brand grid centers as
+	   one unit; PreloaderDismiss FLIP-glides that reflow across the unmask,
+	   so the offset only appears once the logo svg starts revealing. The mark
+	   clamps down on narrow viewports so the nowrap copy fits. */
 	#app-preloader-identity {
 		--preloader-mark: clamp(2rem, 6vw, 3rem);
 		display: grid;
-		grid-template-columns: auto auto auto;
+		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
 		column-gap: calc(var(--preloader-mark) * 8 / 18);
+		width: min(36rem, 100%);
+	}
+
+	#app-preloader-identity.is-open {
+		grid-template-columns: auto auto auto;
+		width: auto;
 	}
 
 	#app-preloader-spine {
@@ -698,6 +707,7 @@
 	}
 
 	#app-preloader-mark-mask {
+		justify-self: end;
 		overflow: hidden;
 		clip-path: inset(0 0 0 100%);
 		transition: clip-path 0.55s var(--ease-out);
@@ -710,6 +720,7 @@
 	}
 
 	#app-preloader-copy-mask {
+		justify-self: start;
 		overflow: hidden;
 		clip-path: inset(0 100% 0 0);
 		transition: clip-path 0.55s var(--ease-out);
