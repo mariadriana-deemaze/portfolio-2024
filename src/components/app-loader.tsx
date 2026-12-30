@@ -141,11 +141,6 @@ export function PreloaderDismiss() {
 			spine.style.width = `${spineStartW + (spineEndW - spineStartW) * t ** 3}px`;
 			if (!revealed && raw >= REVEAL_AT) {
 				revealed = true;
-				/* The identity re-flows to the content-sized box at reveal
-				   start. FLIP the reflow: pin the lockup at its pre-reflow
-				   position, then glide it to the centered one across the
-				   unmask window, so the spine leaves viewport center with
-				   the mark instead of sitting there already offset. */
 				const beforeX = spine?.getBoundingClientRect().left ?? 0;
 				identity?.classList.add('is-open');
 				const afterX = spine?.getBoundingClientRect().left ?? 0;

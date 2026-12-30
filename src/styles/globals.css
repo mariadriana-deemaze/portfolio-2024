@@ -678,16 +678,6 @@
 		z-index: 3;
 	}
 
-	/* Until the reveal starts the identity keeps the old spine-centred grid:
-	   the 1fr side columns pin the spine to viewport center, as before. At
-	   is-open it re-flows to a content-sized box the brand grid centers as
-	   one unit; PreloaderDismiss FLIP-glides that reflow across the unmask,
-	   so the offset only appears once the logo svg starts revealing. The mark
-	   clamps down on narrow viewports so the nowrap copy fits. */
-	/* The 2.75rem floor is not a taste call: at 2rem the A's right junction
-	   (inner corner 0.4 user units inside the outer diagonal) rasterizes into
-	   a visible step at 1x. 44px is where it reads clean; below 480px the
-	   brand padding and column gap tighten so the lockup still fits 320px. */
 	#app-preloader-identity {
 		--preloader-mark: clamp(2.75rem, 6vw, 3rem);
 		display: grid;
@@ -740,8 +730,6 @@
 		transition: clip-path 0.55s var(--ease-out);
 	}
 
-	/* No pre-shift: the copy wipes in left to right under its mask instead of
-	   sliding a center slice into view while the window opens. */
 	#app-preloader-copy-inner {
 		display: flex;
 		flex-direction: column;
