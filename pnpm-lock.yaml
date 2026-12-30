@@ -6,7 +6,7 @@ settings:
 
 overrides:
   '@tanstack/start-plugin-core>srvx': 1.0.11
-  '@tanstack/start-server-core>h3-v2': npm:h3@2.0.8
+  '@tanstack/start-server-core>h3-v2': npm:h3@2.1.2
   ajv>fast-uri: 4.2.4
   anymatch>picomatch: 4.0.7
   commitizen>lodash: 4.18.1
