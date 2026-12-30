@@ -65,7 +65,7 @@ export function PreloaderShell() {
 				<div id="app-preloader-brand">
 					<div id="app-preloader-identity">
 						<div id="app-preloader-mark-mask">
-							<LogoMark className="h-12 w-auto text-foreground [&_path]:[stroke-width:0.32]" />
+							<LogoMark className="text-foreground [&_path]:[stroke-width:0.32]" />
 						</div>
 						<span id="app-preloader-spine" />
 						<div id="app-preloader-copy-mask">

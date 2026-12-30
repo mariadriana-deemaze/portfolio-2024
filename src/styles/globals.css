@@ -678,21 +678,15 @@
 		z-index: 3;
 	}
 
+	/* Content-sized, so the brand grid centers the whole lockup as one unit
+	   and the spine rides off center by half the mark/copy width difference.
+	   The mark clamps down on narrow viewports so the nowrap copy fits. */
 	#app-preloader-identity {
-		--preloader-mark: 3rem;
+		--preloader-mark: clamp(2rem, 6vw, 3rem);
 		display: grid;
-		grid-template-columns: 1fr auto 1fr;
+		grid-template-columns: auto auto auto;
 		align-items: center;
 		column-gap: calc(var(--preloader-mark) * 8 / 18);
-		width: min(36rem, 100%);
-	}
-
-	#app-preloader-mark-mask {
-		justify-self: end;
-	}
-
-	#app-preloader-copy-mask {
-		justify-self: start;
 	}
 
 	#app-preloader-spine {
@@ -710,6 +704,7 @@
 	}
 
 	#app-preloader-mark-mask svg {
+		height: var(--preloader-mark);
 		translate: 100% 0;
 		transition: translate 0.55s var(--ease-out);
 	}
@@ -747,7 +742,7 @@
 	#app-preloader-caption {
 		margin: 0;
 		font-family: var(--font-display);
-		font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+		font-size: clamp(1.125rem, 3.2vw, 1.85rem);
 		font-weight: 600;
 		line-height: 1;
 		letter-spacing: -0.03em;
