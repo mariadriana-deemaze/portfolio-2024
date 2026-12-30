@@ -726,12 +726,12 @@
 		transition: clip-path 0.55s var(--ease-out);
 	}
 
+	/* No pre-shift: the copy wipes in left to right under its mask instead of
+	   sliding a center slice into view while the window opens. */
 	#app-preloader-copy-inner {
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
-		translate: -100% 0;
-		transition: translate 0.55s var(--ease-out);
 	}
 
 	#app-preloader-identity.is-open #app-preloader-mark-mask {
@@ -744,10 +744,6 @@
 
 	#app-preloader-identity.is-open #app-preloader-copy-mask {
 		clip-path: inset(0);
-	}
-
-	#app-preloader-identity.is-open #app-preloader-copy-inner {
-		translate: 0;
 	}
 
 	#app-preloader-caption {
