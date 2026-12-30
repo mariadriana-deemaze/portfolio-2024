@@ -20,7 +20,7 @@ overrides:
   '@actions/http-client>undici': 8.12.3
   '@vercel/frameworks>js-yaml': 5.5.0
   xmlbuilder2>js-yaml: 4.3.2
-  cosmiconfig>js-yaml: 4.3.3
+  cosmiconfig>js-yaml: 5.6.2
   markdown-it: 15.2.2
   undici: 7.30.5
   brace-expansion@1: 5.1.6
