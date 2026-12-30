@@ -1,5 +1,0 @@
-buildImage = "ghcr.io/railwayapp/nixpacks:latest"
-
-[phases.setup]
-nixpkgsArchive = "d3b13ad75cc492690728f9307e443dec9ef9a20e"
-cmds = ["npm install -g pnpm@11.12.0 --prefix /usr/local && ln -sf /usr/local/bin/pnpm /root/.nix-profile/bin/pnpm"]
