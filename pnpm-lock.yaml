@@ -41,7 +41,7 @@ importers:
         version: 5.9.2(ajv@8.20.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@7.0.2))(zod@4.6.7)
       '@portabletext/markdown':
         specifier: ^2.0.0
-        version: 2.9.7
+        version: 2.10.2
       '@portabletext/react':
         specifier: ^8.0.0
         version: 8.0.3(react@19.3.1)
@@ -2223,8 +2223,8 @@ packages:
     resolution: {integrity: sha512-S9E7wirl7zl/7vvMgl4lyufhUOh+4U1XJb1S6tnGhGInsrTBIxvW4tHym1TjMrCYaLd+4flT+KDMOd6ulNCU6w==}
     engines: {node: '>=22.12'}
 
-  '@portabletext/markdown@2.9.7':
-    resolution: {integrity: sha512-4jeD9IEokdFZVJ8bYEdHHEPgG142hha/XSUS4uoJ00I6U4zV6VlzdRJrQ8Q/FeXkF2iB67Cp00CYPKila2T60w==}
+  '@portabletext/markdown@2.10.2':
+    resolution: {integrity: sha512-8SjSlgftp+RD2YiomBQw7speHVfRuTM2IOfMPgIqq5hUvUyAvmi6N9D4ZSAZfkir31bv8f6JkHeX+61xbizAVQ==}
     engines: {node: '>=22.12'}
 
   '@portabletext/patches@4.0.0':
@@ -5450,9 +5450,6 @@ packages:
   lilconfig@3.1.3:
     resolution: {integrity: sha512-/vlFKAoH5Cgt3Ie+JLhRbwOsCQePABiU3tJ1egGvyQ+33R/vcwM2Zl2QR/LzjsBeItPt3oSVXapn+m4nQDvpzw==}
     engines: {node: '>=14'}
-
-  linkify-it@6.1.0:
-    resolution: {integrity: sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw==}
 
   linkify-it@6.1.2:
     resolution: {integrity: sha512-cSnsAHdN6l53Dnq8OWZhivjOtShE/c39QDt891RYmA8KLN9Wt8szHE63V8Z7b2tTADnFnp5/i/Y07DHRzEUnTQ==}
@@ -9116,13 +9113,13 @@ snapshots:
 
   '@portabletext/keyboard-shortcuts@3.0.2': {}
 
-  '@portabletext/markdown@2.9.7':
+  '@portabletext/markdown@2.10.2':
     dependencies:
       '@mdit/plugin-alert': 2.2.0(markdown-it@15.2.2)
       '@portabletext/schema': 3.1.2
       '@portabletext/toolkit': 6.1.1
       '@sanity/diff-match-patch': 3.2.1
-      linkify-it: 6.1.0
+      linkify-it: 6.1.2
       markdown-it: 15.2.2
 
   '@portabletext/patches@4.0.0':
@@ -12597,10 +12594,6 @@ snapshots:
       lightningcss-win32-x64-msvc: 1.33.0
 
   lilconfig@3.1.3: {}
-
-  linkify-it@6.1.0:
-    dependencies:
-      uc.micro: 3.0.0
 
   linkify-it@6.1.2:
     dependencies:
