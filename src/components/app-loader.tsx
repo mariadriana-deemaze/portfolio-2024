@@ -65,7 +65,7 @@ export function PreloaderShell() {
 				<div id="app-preloader-brand">
 					<div id="app-preloader-identity">
 						<div id="app-preloader-mark-mask">
-							<LogoMark className="h-12 w-auto text-foreground [&_path]:[stroke-width:0.32]" />
+							<LogoMark className="text-foreground [&_path]:[stroke-width:0.32]" />
 						</div>
 						<span id="app-preloader-spine" />
 						<div id="app-preloader-copy-mask">
@@ -141,7 +141,17 @@ export function PreloaderDismiss() {
 			spine.style.width = `${spineStartW + (spineEndW - spineStartW) * t ** 3}px`;
 			if (!revealed && raw >= REVEAL_AT) {
 				revealed = true;
+				const beforeX = spine?.getBoundingClientRect().left ?? 0;
 				identity?.classList.add('is-open');
+				const afterX = spine?.getBoundingClientRect().left ?? 0;
+				const dx = beforeX - afterX;
+				if (identity && dx !== 0) {
+					identity.style.transition = 'none';
+					identity.style.translate = `${dx}px 0`;
+					identity.getBoundingClientRect();
+					identity.style.transition = `translate ${UNMASK_MS}ms var(--ease-out)`;
+					identity.style.translate = '0px 0';
+				}
 			}
 		};
 
