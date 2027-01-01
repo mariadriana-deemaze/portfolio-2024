@@ -19,7 +19,7 @@ overrides:
   '@actions/github>undici': 8.14.1
   '@actions/http-client>undici': 8.14.1
   '@vercel/frameworks>js-yaml': 5.6.2
-  xmlbuilder2>js-yaml: 4.3.3
+  xmlbuilder2>js-yaml: 5.6.2
   cosmiconfig>js-yaml: 5.6.2
   markdown-it: 15.3.0
   undici: 8.14.1
@@ -4025,9 +4025,6 @@ packages:
     resolution: {integrity: sha512-KMReFUr0B4t+D+OBkjR3KYqvocp2XaSzO55UcB6mgQMd3KbcE+mWTyvVV7D/zsdEbNnV6acZUutkiHQXvTr1Rw==}
     engines: {node: '>= 8'}
 
-  argparse@2.0.1:
-    resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
-
   argparse@3.0.4:
     resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
 
@@ -5236,10 +5233,6 @@ packages:
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
-
-  js-yaml@4.3.3:
-    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
-    hasBin: true
 
   js-yaml@5.6.2:
     resolution: {integrity: sha512-sdRI1lX9CcF2TGbGBgpzy7A4+IBwOKVtasPmXuU/L/vrW2IJABgSUpsZu0+N1OoSSsIgarWLaFCR7VvqQv2/5w==}
@@ -11222,8 +11215,6 @@ snapshots:
       normalize-path: 3.0.0
       picomatch: 4.0.7
 
-  argparse@2.0.1: {}
-
   argparse@3.0.4: {}
 
   array-timsort@1.0.3: {}
@@ -12393,10 +12384,6 @@ snapshots:
   jiti@2.7.0: {}
 
   js-tokens@4.0.0: {}
-
-  js-yaml@4.3.3:
-    dependencies:
-      argparse: 2.0.1
 
   js-yaml@5.6.2:
     dependencies:
@@ -14217,7 +14204,7 @@ snapshots:
       '@oozcitak/dom': 2.0.2
       '@oozcitak/infra': 2.0.2
       '@oozcitak/util': 10.0.0
-      js-yaml: 4.3.3
+      js-yaml: 5.6.2
 
   xmlchars@2.2.0: {}
 
