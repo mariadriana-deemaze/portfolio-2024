@@ -149,8 +149,8 @@ importers:
         specifier: ^6.0.0
         version: 6.44.1
       nitro:
-        specifier: npm:nitro-nightly@3.0.26122300
-        version: nitro-nightly@3.0.26122300
+        specifier: npm:nitro-nightly@3.0.26123000
+        version: nitro-nightly@3.0.26123000
       postcss:
         specifier: ^8.5.6
         version: 8.5.35
@@ -5699,8 +5699,8 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
-  nitro-nightly@3.0.26122300:
-    resolution: {integrity: sha512-VeX4ggHNeVFuf3MWsGwHWd6MNk8KIZGJ8vz0dziwjjorE5khQWiECnX7WYHMeCotzzVIS4zwXaHY9EAwAizeDw==}
+  nitro-nightly@3.0.26123000:
+    resolution: {integrity: sha512-Vy6MPsOSU/aGpXWe6keAP6JfbPpcsPXfg8sOjys21PcG82aX+EQ6HD0wtIQTQjpQOydG5OuwTZia0SkbbjMLww==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -12803,7 +12803,7 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  nitro-nightly@3.0.26122300:
+  nitro-nightly@3.0.26123000:
     dependencies:
       crossws: 0.4.17(srvx@1.0.11)
       env-runner: 0.3.15

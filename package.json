@@ -62,7 +62,7 @@
 		"commitizen": "^6.0.0",
 		"cz-customizable": "^7.5.1",
 		"knip": "^6.0.0",
-		"nitro": "npm:nitro-nightly@3.0.26122300",
+		"nitro": "npm:nitro-nightly@3.0.26123000",
 		"postcss": "^8.5.6",
 		"tailwindcss": "^4.0.17",
 		"typescript": "^7.0.0",
