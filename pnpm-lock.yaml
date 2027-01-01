@@ -18,7 +18,7 @@ overrides:
   tmp: ^0.2.4
   '@actions/github>undici': 8.14.1
   '@actions/http-client>undici': 8.14.1
-  '@vercel/frameworks>js-yaml': 5.5.0
+  '@vercel/frameworks>js-yaml': 5.6.2
   xmlbuilder2>js-yaml: 4.3.3
   cosmiconfig>js-yaml: 5.6.2
   markdown-it: 15.2.2
@@ -5287,8 +5287,8 @@ packages:
     resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
-  js-yaml@5.5.0:
-    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
+  js-yaml@5.6.2:
+    resolution: {integrity: sha512-sdRI1lX9CcF2TGbGBgpzy7A4+IBwOKVtasPmXuU/L/vrW2IJABgSUpsZu0+N1OoSSsIgarWLaFCR7VvqQv2/5w==}
     hasBin: true
 
   jsdom@29.1.1:
@@ -11176,7 +11176,7 @@ snapshots:
   '@vercel/frameworks@3.35.2':
     dependencies:
       '@vercel/error-utils': 2.2.2
-      js-yaml: 5.5.0
+      js-yaml: 5.6.2
       smol-toml: 1.9.1
 
   '@vercel/stega@1.1.0': {}
@@ -12437,7 +12437,7 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  js-yaml@5.5.0:
+  js-yaml@5.6.2:
     dependencies:
       argparse: 3.0.4
 
