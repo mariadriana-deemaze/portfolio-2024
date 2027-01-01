@@ -21,7 +21,7 @@ overrides:
   '@vercel/frameworks>js-yaml': 5.6.2
   xmlbuilder2>js-yaml: 4.3.3
   cosmiconfig>js-yaml: 5.6.2
-  markdown-it: 15.2.2
+  markdown-it: 15.3.0
   undici: 7.30.5
   brace-expansion@1: 5.1.6
   brace-expansion@5: 5.1.6
@@ -5467,8 +5467,8 @@ packages:
     resolution: {integrity: sha512-LS9X+dc8KLxXCb8dni79fLIIUA5VyZoyjSMCwTluaXA0o27cCK0bhXkpgw+sTXVpPy/lSO57ilRixqk0vDmtRA==}
     engines: {node: '>=6'}
 
-  markdown-it@15.2.2:
-    resolution: {integrity: sha512-pGN/uzpFJntXypDJ9SCeQaeDqppePXLyoXEjLWG1d0M5HEkMWCXyAG41SDoWZN80alIzb7HnbURo4ixRWiV32A==}
+  markdown-it@15.3.0:
+    resolution: {integrity: sha512-phuQb7yf3trNLSuYOVjh21ELavvwouTD9jFqxvgY4VzYdWbcv0v2icOe4ewmcmTvl4phVxDFJorfIZBa7mMjlQ==}
     hasBin: true
 
   math-intrinsics@1.1.0:
@@ -8669,13 +8669,13 @@ snapshots:
 
   '@mdit/helper@1.2.1(markdown-it@15.2.2)':
     optionalDependencies:
-      markdown-it: 15.2.2
+      markdown-it: 15.3.0
 
   '@mdit/plugin-alert@2.2.0(markdown-it@15.2.2)':
     dependencies:
       '@mdit/helper': 1.2.1(markdown-it@15.2.2)
     optionalDependencies:
-      markdown-it: 15.2.2
+      markdown-it: 15.3.0
 
   '@module-federation/dts-plugin@2.9.7(typescript@7.0.2)':
     dependencies:
@@ -9084,7 +9084,7 @@ snapshots:
       '@portabletext/toolkit': 6.1.1
       '@sanity/diff-match-patch': 3.2.1
       linkify-it: 6.1.2
-      markdown-it: 15.2.2
+      markdown-it: 15.3.0
 
   '@portabletext/patches@4.0.0':
     dependencies:
@@ -12592,7 +12592,7 @@ snapshots:
       pify: 4.0.1
       semver: 5.7.2
 
-  markdown-it@15.2.2:
+  markdown-it@15.3.0:
     dependencies:
       argparse: 3.0.4
       entities: 8.1.0
