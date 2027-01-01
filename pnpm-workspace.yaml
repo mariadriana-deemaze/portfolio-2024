@@ -27,7 +27,7 @@ overrides:
   '@vercel/frameworks>js-yaml': '5.6.2'
   'xmlbuilder2>js-yaml': '4.3.3'
   'cosmiconfig>js-yaml': '5.6.2'
-  'markdown-it': '15.2.2'
+  'markdown-it': '15.3.0'
   'undici': '7.30.5'
   'brace-expansion@1': '5.1.6'
   'brace-expansion@5': '5.1.6'
