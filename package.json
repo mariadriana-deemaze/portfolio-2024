@@ -23,7 +23,7 @@
 		"build:all": "pnpm build && pnpm --dir cms build"
 	},
 	"dependencies": {
-		"@hookform/resolvers": "^5.2.2",
+		"@hookform/resolvers": "^7.0.0",
 		"@portabletext/markdown": "^2.0.0",
 		"@portabletext/react": "^8.0.0",
 		"@radix-ui/react-avatar": "^1.0.4",
