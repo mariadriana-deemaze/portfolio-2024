@@ -24,7 +24,7 @@ overrides:
   'tmp': '^0.2.4'
   '@actions/github>undici': '8.14.1'
   '@actions/http-client>undici': '8.14.1'
-  '@vercel/frameworks>js-yaml': '5.5.0'
+  '@vercel/frameworks>js-yaml': '5.6.2'
   'xmlbuilder2>js-yaml': '4.3.3'
   'cosmiconfig>js-yaml': '5.6.2'
   'markdown-it': '15.2.2'
